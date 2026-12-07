@@ -91,7 +91,6 @@ import { BUSINESS_INFO } from '../config/constants';
     }
 
     .mobile-menu {
-        position: relative;
         display: none;
     }
 
@@ -103,6 +102,11 @@ import { BUSINESS_INFO } from '../config/constants';
         color: var(--deep);
         cursor: pointer;
         list-style: none;
+    }
+
+    .mobile-menu summary:focus-visible {
+        outline: 2px solid var(--deep);
+        outline-offset: 3px;
     }
 
     .mobile-menu summary::-webkit-details-marker {
@@ -119,7 +123,7 @@ import { BUSINESS_INFO } from '../config/constants';
     }
 
     /* Mobile responsive */
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
         .header-content {
             height: 60px;
         }
@@ -134,7 +138,7 @@ import { BUSINESS_INFO } from '../config/constants';
         }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: 680px) {
         header {
             padding: 0 1rem;
         }

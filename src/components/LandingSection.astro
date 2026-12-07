@@ -1,295 +1,200 @@
 ---
-/**
- * LandingSection component
- * Single Responsibility: Display hero section with call-to-action and stat bar
- */
+import { Image } from 'astro:assets';
 import landingImage from '../assets/bridal/KAD_7303rs.webp';
 import { BUSINESS_INFO } from '../config/constants';
-import { Image } from 'astro:assets';
+
+const { aggregateRating, bookingUrl } = BUSINESS_INFO;
 ---
 
-<section class="hero">
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero-text">
-    <p class="hero-eyebrow">Carmel, Indiana · Est. 2013</p>
-    <h1 class="hero-title">
-      Hair Salon & Spa<br>in <em>Carmel, Indiana</em>
+    <p class="hero-eyebrow">Village of West Clay · Est. 2013</p>
+    <h1 class="hero-title" id="hero-title">
+      Hair Salon &amp; Spa<br />in <em>Carmel, Indiana</em>
     </h1>
-    <p class="hero-tagline">Where every client leaves <em>glowing.</em></p>
+    <p class="hero-tagline">Where every client leaves glowing.</p>
     <p class="hero-sub">
-      Expert hair color, highlights, haircuts, nails, waxing, and bridal beauty
-      in the Village of West Clay — serving Carmel, Westfield, Fishers &amp; the greater Indianapolis area.
+      Haircuts, dimensional color, nails, waxing, and bridal beauty for Carmel and the greater Indianapolis area.
     </p>
+
     <div class="hero-actions">
-      <a
-        href={BUSINESS_INFO.bookingUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-primary"
-      >
-        Book an Appointment
+      <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="book-link">
+        Book an appointment
       </a>
-      <a href="#services" class="btn-ghost">Explore Services</a>
+      <a href="#services">Explore services <span aria-hidden="true">↓</span></a>
     </div>
+
+    <p class="hero-reviews">
+      <a href="#client-reviews">
+        <span aria-hidden="true">★</span>
+        {aggregateRating.ratingValue} stars from {aggregateRating.reviewCount} Google reviews
+      </a>
+    </p>
   </div>
 
-  <div class="hero-image-wrap">
-    <div class="hero-image-inner">
+  <figure class="hero-portrait">
+    <div class="portrait-frame">
       <Image
         src={landingImage}
-        alt="Bridal portrait with dark sculpted waves and soft glam makeup"
-        widths={[480, 768, 1200]}
-        sizes="(max-width: 900px) 100vw, 50vw"
+        alt="Bridal portrait with long dark waves and soft glam makeup"
+        widths={[320, 480, 768, 960, 1200]}
+        sizes="(max-width: 520px) calc(100vw - 54px), (max-width: 760px) 468px, (max-width: 1200px) 41vw, 468px"
         loading="eager"
         fetchpriority="high"
         decoding="async"
-        class="hero-img"
+        class="portrait-image"
       />
     </div>
-    <div class="hero-stat-bar">
-      <div class="hero-stat">
-        <div class="hero-stat-num">2013</div>
-        <div class="hero-stat-label">Est.</div>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">{BUSINESS_INFO.aggregateRating.ratingValue}<span aria-hidden="true">★</span></div>
-        <div class="hero-stat-label">{BUSINESS_INFO.aggregateRating.reviewCount} Google Reviews</div>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">5+</div>
-        <div class="hero-stat-label">Stylists</div>
-      </div>
-    </div>
-  </div>
+    <figcaption>
+      <a href="/services/bridal-gallery/">See our bridal work <span aria-hidden="true">→</span></a>
+    </figcaption>
+  </figure>
 </section>
 
 <style>
   .hero {
     --hero-accent: color-mix(in srgb, var(--rose), var(--deep) 55%);
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: clamp(31rem, 72svh, 48rem);
-  }
-
-  /* ── Left: text ── */
-  .hero-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 4rem clamp(2rem, 5vw, 5rem);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    column-gap: clamp(2rem, 6vw, 6rem);
+    row-gap: 2rem;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: clamp(2rem, 4vw, 4rem) clamp(1.15rem, 5vw, 4.5rem);
   }
 
   .hero-eyebrow {
-    font-family: 'Jost', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
     color: var(--hero-accent);
-    font-weight: 400;
-    margin: 0 0 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 1rem;
   }
 
   .hero-title {
-    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-size: clamp(2.75rem, 5.2vw, 4.75rem);
     font-weight: 300;
-    line-height: 1.1;
-    color: var(--deep);
-    margin: 0 0 1.75rem;
+    line-height: 0.99;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    margin: 0 0 1.1rem;
   }
 
   .hero-title em {
-    font-style: italic;
     color: var(--hero-accent);
   }
 
   .hero-tagline {
-    font-family: 'Cormorant Garamond', 'Georgia', serif;
-    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
-    font-weight: 300;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.3rem, 2.4vw, 1.8rem);
     font-style: italic;
-    color: color-mix(in srgb, var(--warm-gray), var(--deep) 20%);
-    margin: 0 0 1.5rem;
-  }
-
-  .hero-tagline em {
-    font-style: italic;
-    color: var(--hero-accent);
+    margin: 0 0 0.65rem;
   }
 
   .hero-sub {
-    font-family: 'Jost', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 300;
-    color: color-mix(in srgb, var(--warm-gray), var(--deep) 20%);
-    line-height: 1.7;
-    max-width: 380px;
-    margin: 0 0 2.5rem;
+    color: color-mix(in srgb, var(--warm-gray), var(--deep) 30%);
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 43ch;
+    margin: 0 0 1.5rem;
   }
 
   .hero-actions {
     display: flex;
-    gap: 1.25rem;
-    align-items: center;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.25rem;
   }
 
-  .btn-primary {
-    background: var(--deep);
-    color: var(--cream);
-    padding: 0.9rem 2rem;
-    font-family: 'Jost', sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: background 0.25s ease, transform 0.2s ease;
-    display: inline-block;
-  }
-
-  .btn-primary:hover {
-    background: var(--hero-accent);
-    transform: translateY(-1px);
-  }
-
-  .btn-ghost {
-    font-family: 'Jost', sans-serif;
+  .hero a {
     color: var(--deep);
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-bottom: 1px solid var(--gold);
-    padding-bottom: 2px;
-    transition: color 0.2s ease;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 0.22em;
   }
 
-  .btn-ghost:hover {
-    color: var(--hero-accent);
+  .hero a:hover {
+    text-decoration-color: currentColor;
   }
 
-  .hero-actions a:focus-visible {
+  .hero a:focus-visible {
     outline: 2px solid var(--deep);
     outline-offset: 4px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-actions a {
-      transition: none;
-    }
-
-    .btn-primary:hover {
-      transform: none;
-    }
-  }
-
-  /* ── Right: image ── */
-  .hero-image-wrap {
-    position: relative;
-  }
-
-  .hero-image-inner {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
-
-  .hero-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    filter: sepia(8%) brightness(0.97);
-    display: block;
-  }
-
-  /* Stat bar */
-  .hero-stat-bar {
-    position: absolute;
-    bottom: 2.5rem;
-    left: -2.5rem;
-    background: #fff;
-    padding: 1.25rem 2rem;
-    border-top: 1px solid var(--gold);
-    display: flex;
+  .hero-actions a {
+    display: inline-flex;
     align-items: center;
-    gap: 1.75rem;
-    box-shadow: 0 8px 40px rgba(61, 43, 35, 0.13);
-    z-index: 2;
-  }
-
-  .hero-stat {
-    text-align: center;
-  }
-
-  .hero-stat-num {
-    font-family: 'Cormorant Garamond', 'Georgia', serif;
-    font-size: 1.75rem;
+    gap: 0.4em;
+    min-height: 44px;
+    font-size: 0.9rem;
     font-weight: 500;
-    color: var(--deep);
-    line-height: 1;
   }
 
-  .hero-stat-label {
-    font-family: 'Jost', sans-serif;
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--warm-gray), var(--deep) 20%);
-    margin-top: 0.25rem;
+  .hero-actions .book-link {
+    justify-content: center;
+    padding: 0.15rem 1.15rem;
+    color: var(--cream);
+    background: var(--deep);
+    text-decoration: none;
   }
 
-  .stat-divider {
-    width: 1px;
-    height: 32px;
-    background: var(--blush);
-    flex-shrink: 0;
+  .hero-actions .book-link:hover {
+    background: var(--hero-accent);
   }
 
-  /* ── Responsive ── */
-  @media (max-width: 900px) {
+  .hero-reviews {
+    max-width: 28rem;
+    margin: 1.15rem 0 0;
+    padding-top: 0.2rem;
+    border-top: 1px solid var(--blush);
+  }
+
+  .hero-reviews a,
+  .hero-portrait figcaption a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: 44px;
+    font-size: 0.86rem;
+  }
+
+  .hero-reviews span {
+    color: var(--hero-accent);
+  }
+
+  .hero-portrait {
+    width: 100%;
+    max-width: 30.5rem;
+    margin: 0;
+    justify-self: center;
+  }
+
+  .portrait-frame {
+    border: 1px solid var(--gold);
+    padding: clamp(0.4rem, 1vw, 0.6rem);
+    background: #fff;
+  }
+
+  .portrait-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-portrait figcaption {
+    text-align: end;
+  }
+
+  @media (max-width: 760px) {
     .hero {
       grid-template-columns: 1fr;
-      min-height: auto;
-    }
-
-    .hero-text {
-      padding: 4rem 2rem 3rem;
-    }
-
-    .hero-image-inner {
-      position: relative;
-      height: 55vw;
-      min-height: 280px;
-    }
-
-    .hero-stat-bar {
-      position: relative;
-      bottom: auto;
-      left: auto;
-      box-shadow: none;
-      justify-content: center;
-      background: var(--cream);
-      padding: 1.25rem 2rem;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .hero-text {
-      padding: 3rem 1.25rem 2.5rem;
+      row-gap: 1.25rem;
     }
 
     .hero-title {
-      font-size: clamp(2.35rem, 8vw, 3rem);
-    }
-
-    .hero-stat-bar {
-      gap: clamp(0.65rem, 3vw, 1.25rem);
-      padding: 1rem 1.25rem;
-    }
-
-    .hero-stat-num {
-      font-size: 1.4rem;
+      font-size: clamp(2.35rem, 7.5vw, 4rem);
     }
   }
 </style>

@@ -45,7 +45,7 @@ const currentPath = Astro.url.pathname;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         font-weight: 400;
-        color: var(--warm-gray);
+        color: color-mix(in srgb, var(--warm-gray), var(--deep) 30%);
         text-decoration: none;
         transition: color 0.2s ease;
     }
@@ -54,11 +54,16 @@ const currentPath = Astro.url.pathname;
         color: var(--deep);
     }
 
+    .nav-link:focus-visible {
+        outline: 2px solid var(--deep);
+        outline-offset: 3px;
+    }
+
     .nav-link.active {
         color: var(--deep);
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
         .header-nav {
             gap: 1.25rem;
         }
@@ -68,15 +73,15 @@ const currentPath = Astro.url.pathname;
         }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: 680px) {
         .header-nav.desktop {
             display: none;
         }
 
         .header-nav.mobile {
             position: absolute;
-            top: calc(100% + 0.75rem);
-            right: 0;
+            top: calc(100% + 0.35rem);
+            right: 1rem;
             display: flex;
             width: min(240px, calc(100vw - 2rem));
             padding: 1rem;

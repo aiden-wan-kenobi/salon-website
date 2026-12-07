@@ -4,7 +4,7 @@
  * Single Responsibility: Display main landing page
  */
 import Layout from '../layouts/Layout.astro';
-import BookingBanner from '../components/BookingBanner.astro';
+import BridalRibbon from '../components/BridalRibbon.astro';
 import LandingSection from '../components/LandingSection.astro';
 import LocalSalonIntro from '../components/LocalSalonIntro.astro';
 import ServicesPreview from '../components/ServicesPreview.astro';
@@ -17,8 +17,8 @@ const title = "Hair Salon in Carmel, IN | Glow Salon & Spa";
 const description = "Full-service hair salon and spa in Carmel, Indiana. Haircuts, color, balayage, nails, waxing, and bridal beauty. Serving Carmel, Westfield, Fishers, Noblesville & Indianapolis.";
 ---
 
-<Layout title={title} description={description} isHomepage={true}>
-  <BookingBanner />
+<Layout title={title} description={description}>
+  <BridalRibbon />
   <LandingSection />
   <LocalSalonIntro />
   <ServicesPreview />
