@@ -170,7 +170,7 @@ export const waxingFAQs: FAQItem[] = [
 export const bridalFAQs: FAQItem[] = [
   {
     question: "Do you offer bridal hair and makeup trials?",
-    answer: "Yes! We strongly recommend a trial before your wedding day. Bridal hair with trial is $275 and bridal makeup with trial is $275. This ensures we perfect your look so you feel confident on the big day.",
+    answer: "Yes! We strongly recommend a trial before your wedding day. Bridal hair and bridal makeup are $275 each with a trial, before gratuity. This ensures we perfect your look so you feel confident on the big day.",
   },
   {
     question: "Can you come to my wedding venue for hair and makeup?",
@@ -182,11 +182,11 @@ export const bridalFAQs: FAQItem[] = [
   },
   {
     question: "Do you offer discounts for bridal parties?",
-    answer: "Yes! We offer bundled packages that save you money. Our Classic Bridal Package (hair and makeup with trials) is $495, saving you $55 off individual pricing. Bridesmaid and Moms bundles are $200 per person, saving you $10 each.",
+    answer: "Yes! We offer bundled packages that save you money. Our Classic Bridal Package (hair and makeup with trials) is $495, saving you $55 off individual pricing. Bridesmaid and Moms bundles are $200 per person, saving you $10 each. These prices are before gratuity.",
   },
   {
     question: "How long does bridal hair and makeup take on the wedding day?",
-    answer: "The bride typically needs about 60 to 90 minutes for hair and makeup combined. Each additional party member (bridesmaids, mothers) takes approximately 45 to 60 minutes. We will create a detailed timeline during your consultation.",
+    answer: "Plan on about 2 hours for the bride’s hair and makeup and at least 1 hour 25 minutes for each bridesmaid or mother receiving both services. The wedding-day timing guide above shows sample schedules for one or two stylists. We’ll confirm the schedule during your consultation.",
   },
   {
     question: "What happens during a bridal consultation?",

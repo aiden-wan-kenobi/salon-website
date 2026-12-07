@@ -36,7 +36,7 @@ import { Image } from 'astro:assets';
     <div class="hero-image-inner">
       <Image
         src={landingImage}
-        alt="Glow Salon & Spa - Hair, Nails, and Beauty Services in Carmel, Indiana"
+        alt="Bridal portrait with dark sculpted waves and soft glam makeup"
         widths={[480, 768, 1200]}
         sizes="(max-width: 900px) 100vw, 50vw"
         loading="eager"
@@ -44,7 +44,6 @@ import { Image } from 'astro:assets';
         decoding="async"
         class="hero-img"
       />
-      <div class="hero-image-overlay"></div>
     </div>
     <div class="hero-stat-bar">
       <div class="hero-stat">
@@ -53,7 +52,7 @@ import { Image } from 'astro:assets';
       </div>
       <div class="stat-divider"></div>
       <div class="hero-stat">
-        <div class="hero-stat-num">4.6★</div>
+        <div class="hero-stat-num">{BUSINESS_INFO.aggregateRating.ratingValue}<span aria-hidden="true">★</span></div>
         <div class="hero-stat-label">{BUSINESS_INFO.aggregateRating.reviewCount} Google Reviews</div>
       </div>
       <div class="stat-divider"></div>
@@ -67,9 +66,10 @@ import { Image } from 'astro:assets';
 
 <style>
   .hero {
+    --hero-accent: color-mix(in srgb, var(--rose), var(--deep) 55%);
     display: grid;
     grid-template-columns: 1fr 1fr;
-    min-height: calc(100vh - 80px);
+    min-height: clamp(31rem, 72svh, 48rem);
   }
 
   /* ── Left: text ── */
@@ -77,7 +77,7 @@ import { Image } from 'astro:assets';
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 6rem 4rem 6rem 5rem;
+    padding: 4rem clamp(2rem, 5vw, 5rem);
   }
 
   .hero-eyebrow {
@@ -85,9 +85,9 @@ import { Image } from 'astro:assets';
     font-size: 0.72rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--rose);
+    color: var(--hero-accent);
     font-weight: 400;
-    margin-bottom: 1.5rem;
+    margin: 0 0 1.5rem;
   }
 
   .hero-title {
@@ -95,12 +95,12 @@ import { Image } from 'astro:assets';
     font-weight: 300;
     line-height: 1.1;
     color: var(--deep);
-    margin-bottom: 1.75rem;
+    margin: 0 0 1.75rem;
   }
 
   .hero-title em {
     font-style: italic;
-    color: var(--rose);
+    color: var(--hero-accent);
   }
 
   .hero-tagline {
@@ -108,23 +108,23 @@ import { Image } from 'astro:assets';
     font-size: clamp(1.4rem, 2.5vw, 1.8rem);
     font-weight: 300;
     font-style: italic;
-    color: var(--warm-gray);
-    margin-bottom: 1.5rem;
+    color: color-mix(in srgb, var(--warm-gray), var(--deep) 20%);
+    margin: 0 0 1.5rem;
   }
 
   .hero-tagline em {
     font-style: italic;
-    color: var(--rose);
+    color: var(--hero-accent);
   }
 
   .hero-sub {
     font-family: 'Jost', sans-serif;
     font-size: 0.95rem;
     font-weight: 300;
-    color: var(--warm-gray);
+    color: color-mix(in srgb, var(--warm-gray), var(--deep) 20%);
     line-height: 1.7;
     max-width: 380px;
-    margin-bottom: 2.5rem;
+    margin: 0 0 2.5rem;
   }
 
   .hero-actions {
@@ -148,7 +148,7 @@ import { Image } from 'astro:assets';
   }
 
   .btn-primary:hover {
-    background: var(--rose);
+    background: var(--hero-accent);
     transform: translateY(-1px);
   }
 
@@ -165,7 +165,22 @@ import { Image } from 'astro:assets';
   }
 
   .btn-ghost:hover {
-    color: var(--rose);
+    color: var(--hero-accent);
+  }
+
+  .hero-actions a:focus-visible {
+    outline: 2px solid var(--deep);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-actions a {
+      transition: none;
+    }
+
+    .btn-primary:hover {
+      transform: none;
+    }
   }
 
   /* ── Right: image ── */
@@ -174,10 +189,9 @@ import { Image } from 'astro:assets';
   }
 
   .hero-image-inner {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: 0;
     overflow: hidden;
-    position: relative;
   }
 
   .hero-img {
@@ -189,13 +203,6 @@ import { Image } from 'astro:assets';
     display: block;
   }
 
-  .hero-image-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to right, var(--cream) 0%, transparent 14%);
-    pointer-events: none;
-  }
-
   /* Stat bar */
   .hero-stat-bar {
     position: absolute;
@@ -203,6 +210,7 @@ import { Image } from 'astro:assets';
     left: -2.5rem;
     background: #fff;
     padding: 1.25rem 2rem;
+    border-top: 1px solid var(--gold);
     display: flex;
     align-items: center;
     gap: 1.75rem;
@@ -227,7 +235,7 @@ import { Image } from 'astro:assets';
     font-size: 0.62rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--warm-gray);
+    color: color-mix(in srgb, var(--warm-gray), var(--deep) 20%);
     margin-top: 0.25rem;
   }
 
@@ -250,6 +258,7 @@ import { Image } from 'astro:assets';
     }
 
     .hero-image-inner {
+      position: relative;
       height: 55vw;
       min-height: 280px;
     }
@@ -270,8 +279,12 @@ import { Image } from 'astro:assets';
       padding: 3rem 1.25rem 2.5rem;
     }
 
+    .hero-title {
+      font-size: clamp(2.35rem, 8vw, 3rem);
+    }
+
     .hero-stat-bar {
-      gap: 1.25rem;
+      gap: clamp(0.65rem, 3vw, 1.25rem);
       padding: 1rem 1.25rem;
     }
 

@@ -1,0 +1,144 @@
+<section id="wedding-day-timing" class="timing-guide" aria-labelledby="wedding-day-timing-heading">
+    <h2 id="wedding-day-timing-heading">Plan your wedding-day timeline</h2>
+    <p>Start with the time everyone needs to be ready for photos, travel, or the ceremony. Work backward from there and leave room for setup, touch-ups, and getting dressed.</p>
+
+    <dl class="timing-minimums">
+        <div>
+            <dt>Bride · hair and makeup</dt>
+            <dd>About 2 hours</dd>
+        </div>
+        <div>
+            <dt>Bridesmaids and mothers · hair and makeup</dt>
+            <dd>At least 1 hour 25 minutes each</dd>
+        </div>
+    </dl>
+
+    <table class="timing-table">
+        <caption>Sample schedules for a party of six</caption>
+        <thead>
+            <tr>
+                <th scope="col">Services</th>
+                <th scope="col">1 stylist</th>
+                <th scope="col">2 stylists</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">Hair and makeup for 6 attendants</th>
+                <td>8 hr 30 min</td>
+                <td>4 hr 15 min</td>
+            </tr>
+            <tr>
+                <th scope="row">Hair and makeup for the bride and 5 attendants</th>
+                <td>9 hr 5 min</td>
+                <td>4 hr 50 min</td>
+            </tr>
+            <tr>
+                <th scope="row">Hair only for 6 attendants</th>
+                <td>4 hr 30 min to 6 hr</td>
+                <td>2 hr 15 min to 3 hr</td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="timing-note">The hair-only example allows 45–60 minutes per attendant. With two stylists, appointments run in parallel on separate clients. These examples cover service time. Add your buffer separately.</p>
+
+    <p class="timing-example"><strong>Ready for a first look at 2:00 p.m.?</strong> For a bride and five attendants getting hair and makeup with two stylists, starting around 8:40 a.m. leaves 30 minutes after services before the first look.</p>
+    <p>Tell us your ready-by time and who needs each service during your consultation. We’ll confirm your start time and staffing based on the looks you choose.</p>
+</section>
+
+<style>
+    .timing-guide {
+        scroll-margin-top: 6rem;
+        margin-block: 2.5rem;
+        padding: clamp(1rem, 4vw, 2rem);
+        border: 1px solid var(--blush);
+        border-top: 2px solid var(--gold);
+        background: rgb(255 255 255 / 55%);
+        color: var(--deep);
+    }
+
+    .timing-guide h2 {
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 400;
+        line-height: 1.15;
+        margin: 0 0 0.65rem;
+    }
+
+    .timing-guide p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .timing-minimums {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 1.25rem 0 1.5rem;
+    }
+
+    .timing-minimums div {
+        padding: 0.75rem 1rem;
+        background: var(--cream);
+        border-inline-start: 2px solid var(--gold);
+    }
+
+    .timing-minimums dt {
+        font-size: 0.875rem;
+    }
+
+    .timing-minimums dd {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.35rem;
+        font-weight: 500;
+        line-height: 1.2;
+        margin: 0.25rem 0 0;
+    }
+
+    .timing-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        text-align: left;
+    }
+
+    .timing-table caption {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.4rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        text-align: left;
+    }
+
+    .timing-table :is(th, td) {
+        padding: 0.65rem clamp(0.35rem, 1.5vw, 0.75rem);
+        vertical-align: top;
+        border-bottom: 1px solid var(--blush);
+        font-weight: 400;
+    }
+
+    .timing-table thead {
+        background: var(--deep);
+        color: var(--cream);
+    }
+
+    .timing-table th[scope="row"] {
+        width: 46%;
+    }
+
+    .timing-guide .timing-note {
+        margin-block: 0.75rem 1.25rem;
+    }
+
+    .timing-guide .timing-example {
+        background: var(--cream);
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    @media (max-width: 480px) {
+        .timing-minimums {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

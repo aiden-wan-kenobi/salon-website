@@ -1,0 +1,92 @@
+---
+import { BUSINESS_INFO, SERVICE_ROUTES } from '../config/constants';
+---
+
+<nav class="booking-banner" aria-label="Booking options">
+  <div class="booking-links">
+    <a href={SERVICE_ROUTES.bridal + '#bridal-packages'}>
+      <span>
+        <span class="booking-category">Wedding hair &amp; makeup</span>
+        <span class="booking-action">Explore bridal packages</span>
+      </span>
+      <span class="booking-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href={BUSINESS_INFO.bookingUrl} target="_blank" rel="noopener noreferrer">
+      <span>
+        <span class="booking-category">Cuts, color &amp; styling</span>
+        <span class="booking-action">Book a salon visit</span>
+      </span>
+      <span class="booking-arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</nav>
+
+<style>
+  .booking-banner {
+    background: var(--deep);
+    color: var(--cream);
+  }
+
+  .booking-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+
+  .booking-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem clamp(0.75rem, 3vw, 2.5rem);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .booking-links a + a {
+    border-inline-start: 1px solid var(--gold);
+  }
+
+  .booking-category,
+  .booking-action {
+    display: block;
+  }
+
+  .booking-category {
+    color: var(--blush);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+
+  .booking-action {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.125rem, 2.6vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  .booking-arrow {
+    display: grid;
+    flex: none;
+    place-items: center;
+    font-size: 1rem;
+  }
+
+  .booking-links a:is(:hover, :focus-visible) {
+    background: rgb(255 255 255 / 9%);
+  }
+
+  .booking-links a:is(:hover, :focus-visible) .booking-action {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .booking-links a:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: -4px;
+  }
+</style>
