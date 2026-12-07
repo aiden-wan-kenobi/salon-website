@@ -95,23 +95,26 @@ const bridalPackages = [
     <div class="service-page">
         <div class="service-container">
             <div class="service-content">
-                <h1>Bridal Hair & Makeup in Carmel, IN - Look Flawless on Your Special Day</h1>
+                <h1>Bridal Hair &amp; Makeup in Carmel, Indiana</h1>
                 <p class="service-intro">{introText}</p>
 
                 <!-- Bridal Photo Gallery -->
                 <BridalGallery />
                 
                 <!-- Bridal Packages Section -->
-                <div class="bridal-packages-section">
+                <section id="bridal-packages" class="bridal-packages-section">
                     <SectionHeader text="Hair & Makeup Packages" level={2} className="left-align" />
-                    <p class="packages-intro">Save when you bundle hair and makeup services together!</p>
+                    <div class="pricing-note">
+                        <h3>Bridal invoice gratuity</h3>
+                        <p>A 20% gratuity is added to every bridal invoice. Prices shown are before gratuity.</p>
+                    </div>
                     
                     <div class="packages-grid">
                         {bridalPackages.map((pkg) => (
                             <BridalPackageCard {...pkg} />
                         ))}
                     </div>
-                </div>
+                </section>
 
                 <div class="services-list">
                     <!-- Bridal Hair Section -->
@@ -195,12 +198,24 @@ const bridalPackages = [
                 {faqs && faqs.length > 0 && (
                     <FAQSection faqs={faqs} />
                 )}
+
+                <slot />
             </div>
         </div>
     </div>
 </Layout>
 
 <style>
+    .service-container {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+    }
+
+    .service-content {
+        width: 100%;
+        min-width: 0;
+    }
+
     .service-section {
         margin-bottom: 40px;
     }
@@ -237,20 +252,32 @@ const bridalPackages = [
 
     /* Bridal Packages Section */
     .bridal-packages-section {
+        scroll-margin-top: 6rem;
         margin: 40px 0;
         padding: 30px;
         background-color: var(--cream);
         border-left: 4px solid var(--rose);
     }
 
-    .packages-intro {
+    .pricing-note {
+        padding: 1rem 1.25rem;
+        background: rgb(255 255 255 / 55%);
+        border-block: 1px solid var(--blush);
+        color: var(--deep);
+    }
+
+    .pricing-note h3 {
+        font-family: 'Cormorant Garamond', 'Georgia', serif;
+        font-size: 1.35rem;
+        font-weight: 500;
+        margin: 0 0 0.25rem;
+    }
+
+    .pricing-note p {
         font-family: 'Jost', sans-serif;
-        color: var(--warm-gray);
-        font-size: 0.9rem;
-        font-weight: 300;
+        font-size: 0.95rem;
         line-height: 1.6;
-        margin-bottom: 25px;
-        text-align: center;
+        margin: 0;
     }
 
     .packages-grid {
@@ -373,7 +400,7 @@ const bridalPackages = [
         }
 
         .packages-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 20px;
         }
     }

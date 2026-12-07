@@ -50,6 +50,7 @@ const {
 
 <style>
     .package-card {
+        --package-accent: color-mix(in srgb, var(--rose), var(--deep) 55%);
         background: white;
         padding: 25px;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -86,7 +87,7 @@ const {
     }
 
     .package-card.featured .package-name {
-        color: var(--rose);
+        color: var(--package-accent);
     }
 
     .package-price {
@@ -141,7 +142,7 @@ const {
         position: absolute;
         left: 0;
         top: 0;
-        color: var(--rose);
+        color: var(--package-accent);
         font-weight: 400;
         font-size: 0.9rem;
     }
@@ -165,7 +166,7 @@ const {
 
     .save-amount {
         font-family: 'Jost', sans-serif;
-        color: var(--rose);
+        color: var(--package-accent);
         font-size: 0.9rem;
         font-weight: 400;
     }
@@ -175,7 +176,13 @@ const {
             padding: 20px;
         }
 
+        .package-header {
+            flex-wrap: wrap;
+            gap: 0.5rem 0.75rem;
+        }
+
         .package-name {
+            flex-basis: 7rem;
             font-size: 1.1rem;
         }
 

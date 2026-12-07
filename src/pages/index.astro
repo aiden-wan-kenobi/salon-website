@@ -4,7 +4,7 @@
  * Single Responsibility: Display main landing page
  */
 import Layout from '../layouts/Layout.astro';
-import BridalBanner from '../components/BridalBanner.astro';
+import BookingBanner from '../components/BookingBanner.astro';
 import LandingSection from '../components/LandingSection.astro';
 import LocalSalonIntro from '../components/LocalSalonIntro.astro';
 import ServicesPreview from '../components/ServicesPreview.astro';
@@ -18,7 +18,7 @@ const description = "Full-service hair salon and spa in Carmel, Indiana. Haircut
 ---
 
 <Layout title={title} description={description} isHomepage={true}>
-  <BridalBanner />
+  <BookingBanner />
   <LandingSection />
   <LocalSalonIntro />
   <ServicesPreview />

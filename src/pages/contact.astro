@@ -5,7 +5,7 @@
  */
 import Layout from '../layouts/Layout.astro';
 import ContactForm from '../components/ContactForm.astro';
-import BridalBanner from '../components/BridalBanner.astro';
+import BookingBanner from '../components/BookingBanner.astro';
 import BridalConsultationCard from '../components/BridalConsultationCard.astro';
 import Breadcrumbs from '../components/SEO/Breadcrumbs.astro';
 import { BUSINESS_INFO } from '../config/constants';
@@ -19,7 +19,7 @@ const description = "Find our address, hours, and phone number. Contact Glow Sal
         { name: "Home", url: BUSINESS_INFO.website },
         { name: "Contact", url: `${BUSINESS_INFO.website}/contact` },
     ]} />
-    <BridalBanner />
+    <BookingBanner />
     <h1 class="contact-heading">Contact Glow Salon & Spa</h1>
     <div class="contact-container">
         <ContactForm />

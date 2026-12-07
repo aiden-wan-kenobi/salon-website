@@ -15,7 +15,7 @@ The site is intentionally Astro-first and ships no UI framework or hydrated clie
 
 ## Requirements
 
-- Node.js 24 LTS (see `.nvmrc`; Astro 7 requires Node.js 22.12 or newer)
+- Node.js 24 LTS (see `.nvmrc`; this Astro release requires Node.js 22.23.4 or newer)
 - pnpm 10
 
 ## Commands
