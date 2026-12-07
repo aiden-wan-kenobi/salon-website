@@ -8,11 +8,11 @@ import { BUSINESS_INFO } from '../config/constants';
 const displayReviews = reviews.slice(0, 3);
 ---
 
-<section class="reviews">
+<section class="reviews" id="client-reviews" aria-labelledby="client-reviews-heading">
   <div class="reviews-inner">
     <div class="reviews-header">
       <p class="section-eyebrow">Client Love</p>
-      <h2 class="section-title">What our clients are <em>saying.</em></h2>
+      <h2 class="section-title" id="client-reviews-heading">What our clients are <em>saying.</em></h2>
       <p class="reviews-subtitle">
         {BUSINESS_INFO.aggregateRating.ratingValue} stars across {BUSINESS_INFO.aggregateRating.reviewCount} Google reviews
       </p>
@@ -51,6 +51,7 @@ const displayReviews = reviews.slice(0, 3);
 
 <style>
   .reviews {
+    scroll-margin-top: 5rem;
     padding: 6rem 2rem;
     background: var(--cream);
   }
