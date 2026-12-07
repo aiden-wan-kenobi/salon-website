@@ -9,6 +9,7 @@ import StructuredData from '../SEO/StructuredData.astro';
 import Breadcrumbs from '../SEO/Breadcrumbs.astro';
 import SectionHeader from '../SectionHeader.astro';
 import BridalPackageCard from './BridalPackageCard.astro';
+import BridalTimingGuide from './BridalTimingGuide.astro';
 import CalendlyButton from '../buttons/CalendlyButton.astro';
 import FAQSection from '../FAQSection.astro';
 import BridalGallery from '../BridalGallery.astro';
@@ -97,6 +98,7 @@ const bridalPackages = [
             <div class="service-content">
                 <h1>Bridal Hair &amp; Makeup in Carmel, Indiana</h1>
                 <p class="service-intro">{introText}</p>
+                <a class="timing-link" href="#wedding-day-timing">See wedding-day timing estimates <span aria-hidden="true">↓</span></a>
 
                 <!-- Bridal Photo Gallery -->
                 <BridalGallery />
@@ -108,13 +110,16 @@ const bridalPackages = [
                         <h3>Bridal invoice gratuity</h3>
                         <p>A 20% gratuity is added to every bridal invoice. Prices shown are before gratuity.</p>
                     </div>
-                    
+                    <a class="timing-link" href="#wedding-day-timing">See how long hair and makeup take <span aria-hidden="true">↓</span></a>
+
                     <div class="packages-grid">
                         {bridalPackages.map((pkg) => (
                             <BridalPackageCard {...pkg} />
                         ))}
                     </div>
                 </section>
+
+                <BridalTimingGuide />
 
                 <div class="services-list">
                     <!-- Bridal Hair Section -->
@@ -218,6 +223,26 @@ const bridalPackages = [
 
     .service-section {
         margin-bottom: 40px;
+    }
+
+    .timing-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 44px;
+        color: var(--deep);
+        text-decoration-color: var(--gold);
+        text-underline-offset: 0.2em;
+    }
+
+    .timing-link:focus-visible {
+        outline: 2px solid var(--deep);
+        outline-offset: 3px;
+    }
+
+    .service-intro + .timing-link {
+        margin-top: -1rem;
+        margin-bottom: 0.75rem;
     }
 
     .left-align {

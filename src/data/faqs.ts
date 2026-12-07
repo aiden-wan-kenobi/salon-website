@@ -186,7 +186,7 @@ export const bridalFAQs: FAQItem[] = [
   },
   {
     question: "How long does bridal hair and makeup take on the wedding day?",
-    answer: "The bride typically needs about 60 to 90 minutes for hair and makeup combined. Each additional party member (bridesmaids, mothers) takes approximately 45 to 60 minutes. We will create a detailed timeline during your consultation.",
+    answer: "Plan on about 2 hours for the bride’s hair and makeup and at least 1 hour 25 minutes for each bridesmaid or mother receiving both services. The wedding-day timing guide above shows sample schedules for one or two stylists. We’ll confirm the schedule during your consultation.",
   },
   {
     question: "What happens during a bridal consultation?",
