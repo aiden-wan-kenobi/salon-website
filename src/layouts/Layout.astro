@@ -165,8 +165,6 @@ if (articlePublishedTime) {
 		<!-- Additional SEO Meta Tags -->
 		<meta name="geo.region" content="US-IN">
 		<meta name="geo.placename" content="Carmel, Indiana">
-		<meta name="geo.position" content="39.924550;-86.183260">
-		<meta name="ICBM" content="39.924550, -86.183260">
 		<meta name="DC.title" content={title}>
 		<meta name="DC.description" content={description}>
 		<meta name="DC.creator" content={BUSINESS_INFO.name}>
@@ -186,6 +184,10 @@ if (articlePublishedTime) {
 			<slot />
 		</main>
 		<Footer />
+		<script>
+			import { trackSalonActions } from '../services/analytics';
+			trackSalonActions();
+		</script>
 		<Analytics />
 	</body>
 </html>

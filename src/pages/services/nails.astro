@@ -2,15 +2,15 @@
 import ServicePage from '../../components/salon-services/ServicePage.astro';
 import { nailFAQs } from '../../data/faqs';
 
-const title = "Nail Salon in Carmel, IN | Gel, Dip, Manicures & Pedicures | Glow Salon & Spa";
-const description = "Nail salon in Carmel, IN for manicures, gel manicures, dip nails, classic pedicures, and spa pedicures at Glow Salon & Spa in the Village of West Clay.";
+const title = "Nail Salon in Carmel, IN | Manicures & Pedicures | Glow Salon & Spa";
+const description = "Compare manicure and pedicure prices in Carmel’s Village of West Clay. Classic manicures $30, gel $50, dip $60 and pedicures from $55. Book with Emily.";
 
 const nail_services = [
-    { serviceName: "Manicure", price: "$30" },
-    { serviceName: "Gel Manicure", price: "$50" },
-    { serviceName: "Dip Manicure", price: "$60" },
-    { serviceName: "Spa Pedicure", price: "$65" },
-    { serviceName: "Classic Pedicure", price: "$55" }
+    { serviceName: "Manicure", price: "$30", description: "Classic polish · 30 minutes" },
+    { serviceName: "Gel Manicure", price: "$50", description: "60 minutes" },
+    { serviceName: "Dip Manicure", price: "$60", description: "60 minutes" },
+    { serviceName: "Spa Pedicure", price: "$65", description: "60 minutes" },
+    { serviceName: "Classic Pedicure", price: "$55", description: "45 minutes" }
 ]
 ---
 
@@ -18,26 +18,28 @@ const nail_services = [
     title={title}
     description={description}
     pageTitle="Nail Salon in Carmel, IN"
-    introText="Visit Glow Salon & Spa in the Village of West Clay for professional manicures, pedicures, gel manicures, and dip nails. Located in Carmel, Indiana, our nail services are convenient for clients from Westfield, Zionsville, Fishers, Noblesville, and northwest Indianapolis."
+    introText="Book a manicure or pedicure with Emily at Glow Salon & Spa in Carmel’s Village of West Clay. A classic manicure takes about 30 minutes. Allow an hour for gel or dip, plus time for removal if needed."
     services={nail_services}
     faqs={nailFAQs}
 >
     <section slot="introDetails" class="service-detail-grid" aria-labelledby="nails-west-clay-heading">
         <div>
-            <h2 id="nails-west-clay-heading">West Clay nails, manicures, and pedicures</h2>
+            <h2 id="nails-west-clay-heading">Which manicure should I book?</h2>
             <p>
-                If you are searching for a nail salon near Carmel or West Clay nails, Glow Salon &amp; Spa
-                offers classic manicures, gel manicures, dip manicures, classic pedicures, and spa pedicures
-                in a relaxed full-service salon setting.
+                Choose classic polish if you like to change colors often. Gel gives a thin,
+                glossy finish, while dip powder gives nails a firmer feel.
+                Already wearing gel or dip? Check the removal options when booking
+                so Emily has time to take it off before your new set.
             </p>
         </div>
         <div>
-            <h2>Popular Nail Appointments</h2>
+            <h2>Nail prices and appointment times</h2>
             <ul>
+                <li><a href="#manicure">Classic manicures</a></li>
                 <li><a href="#gel-manicure">Gel manicures</a></li>
                 <li><a href="#dip-manicure">Dip manicures</a></li>
+                <li><a href="#classic-pedicure">Classic pedicures</a></li>
                 <li><a href="#spa-pedicure">Spa pedicures</a></li>
-                <li><a href="/blog/gel-vs-dip-nails-carmel/">Gel vs. dip nail guide</a></li>
             </ul>
         </div>
     </section>
@@ -96,8 +98,8 @@ const nail_services = [
         font-family: 'Jost', sans-serif;
         font-size: 0.9rem;
         font-weight: 300;
-        color: var(--rose);
-        text-decoration: none;
+        color: var(--deep);
+        text-decoration: underline;
         transition: color 0.2s ease;
     }
 

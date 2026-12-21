@@ -3,9 +3,8 @@
 ## Business Profile Optimization
 
 ### Primary Categories:
-- **Primary**: Beauty Salon
-- **Secondary**: Makeup Artist
-- **Additional**: Hair Salon, Wedding Service, Beauty Service
+- Choose the most specific category for the studio's main business. If hair is the primary service, use Hair Salon.
+- Add Nail Salon or Makeup Artist only if each describes the business. List individual treatments under Services. See [Google's category guidance](https://support.google.com/business/answer/7249669).
 
 ### Business Description:
 "Professional bridal hair and makeup services in Carmel, Indiana. Expert wedding beauty team offering mobile services, trials, and complete bridal party styling. Specializing in natural bridal looks, airbrush makeup, and stress-free wedding day prep."
@@ -33,10 +32,8 @@
 - **Booking Reminders**: Peak wedding season availability
 
 ### Reviews Strategy:
-- **Request Reviews**: After successful trials and weddings
-- **Review Responses**: Professional, grateful responses
-- **Review Keywords**: Include "bridal," "wedding," "trial," "mobile"
-- **Photo Reviews**: Encourage clients to post photos
+- Offer every client the same optional invitation after their visit. “Thank you for visiting Glow. Would you like to share your experience on Google?”
+- Reply personally without sharing appointment details. Never offer incentives, filter by satisfaction, or suggest keywords, staff names, ratings or other content. See [Google's review policy](https://support.google.com/contributionpolicy/answer/7400114).
 
 ### Q&A Section:
 - **Common Questions**: Trial booking, mobile services, pricing

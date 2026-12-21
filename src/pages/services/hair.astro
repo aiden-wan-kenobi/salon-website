@@ -1,35 +1,17 @@
 ---
+import { haircutServices, colorServices } from '../../data/hairServices';
 import ServicePage from '../../components/salon-services/ServicePage.astro';
 import { hairFAQs } from '../../data/faqs';
 
 const title = "Hair Services & Pricing in Carmel, IN | Glow Salon & Spa";
-const description = "Hair salon in Carmel, IN for haircuts, dimensional color, highlights, glosses, balayage consultations, keratin treatments, and extensions in the Village of West Clay.";
+const description = "Compare Carmel salon prices for haircuts, blowouts, color and keratin. Women’s cuts from $55, men’s cuts $35 and partial highlights from $135. Book online.";
 
 const hair_services = [
-    { serviceName: "Women's Short Haircut & Blow-dry", price: '$55' },
-    { serviceName: "Women's Long Haircut & Blow-dry", price: '$65'},
-    { serviceName: "Men's Haircut", price: '$35' },
-    { serviceName: "Children's Haircut (12 and under)", price: '$30' },
-    { serviceName: "Shampoo & Style, Short Hair", price: '$35' },
-    { serviceName: "Shampoo & Style, Medium Hair", price: '$45' },
-    { serviceName: "Shampoo & Style, Long Hair", price: '$55' },
-    { serviceName: "Updo", price: '$80' },
+    ...haircutServices,
     { serviceName: "Bridal Updo", price: 'Priced upon consultation' },
     { serviceName: "Micro-Link Hair Extensions", price: 'Priced upon consultation' },
-    { serviceName: "Full Highlight w/Blow-dry", price: 'Starting at $150' },
-    { serviceName: "Partial Highlight w/Blow-dry", price: 'Starting at $135' },
-    { serviceName: "Full Highlight w/Haircut", price: 'Starting at $185' },
-    { serviceName: "Partial Highlight w/Haircut", price: 'Starting at $165' },
-    { serviceName: "New Growth Touch-up w/Blow-dry", price: '$110' },
-    { serviceName: "New Growth Touch-up w/Haircut", price: '$140' },
-    { serviceName: "Dimensional Color w/Blow-dry", price: 'Starting at $140' },
-    { serviceName: "Dimensional Color w/Haircut", price: 'Starting at $165' },
-    { serviceName: "All Over Color w/Blowout", price: '$130' },
-    { serviceName: "All Over Color w/Haircut", price: '$150' },
-    { serviceName: "Color Glaze w/Blow-dry", price: '$70' },
-    { serviceName: "Color Glaze w/Haircut", price: '$105' },
-    { serviceName: "Balayage", price: 'Priced upon consultation' },
-    { serviceName: "Keratin Smoothing Treatment", description: "*Lasts 3-5 months", price: '$275' },
+    ...colorServices,
+    { serviceName: "Keratin Smoothing Treatment", description: "*Lasts 3-5 months", price: 'Starting at $275' },
     { serviceName: "Keratin Smoothing Treatment (Express)", description: "*Lasts 4-6 weeks", price: '$150' },
     { serviceName: "Chemical Straightening & Retexturizing", price: 'Priced upon consultation' },
     { serviceName: "Permanent Wave w/Blow-dry", price: '$135' },
@@ -41,7 +23,7 @@ const hair_services = [
     title={title}
     description={description}
     pageTitle="Hair Services & Pricing in Carmel, IN"
-    introText="Looking for a hair salon near Carmel, Indiana? Glow Salon & Spa offers expert haircuts, dimensional color, highlights, color glazes, balayage consultations, extensions, and keratin treatments in the Village of West Clay. Our stylists serve clients from Carmel, Westfield, Fishers, Noblesville, Zionsville, and northwest Indianapolis."
+    introText="Compare prices for cuts, styling, color and smoothing treatments at Glow Salon & Spa in Carmel’s Village of West Clay. Women’s cuts include a blow-dry. For color, choose a finish with a haircut or a blow-dry."
     services={hair_services}
     faqs={hairFAQs}
     galleryHeading="Our Hair Work"
@@ -52,11 +34,10 @@ const hair_services = [
         <div>
             <h2 id="hair-salon-carmel-heading">Carmel Haircuts, Color & Styling</h2>
             <p>
-                Our hair services are built for real salon visits: precision cuts, dimensional color,
-                gray coverage, low-maintenance highlights, color glosses, smoothing treatments, bridal
-                styles, and blowouts. Whether you are searching for a hair salon near me, a Carmel hair
-                color specialist, or a stylist close to the Village of West Clay, our team can help you
-                choose the right service for your hair, schedule, and maintenance goals.
+                For a root touch-up, choose new growth color. For a change in tone or
+                shine between color visits, look for a glaze. If you want to go lighter,
+                compare <a href="/services/hair-color-carmel-in/">partial and full highlights</a>.
+                Balayage and extensions are priced after a consultation.
             </p>
         </div>
         <div>
@@ -112,8 +93,8 @@ const hair_services = [
         font-family: 'Jost', sans-serif;
         font-size: 0.9rem;
         font-weight: 300;
-        color: var(--rose);
-        text-decoration: none;
+        color: var(--deep);
+        text-decoration: underline;
         transition: color 0.2s ease;
     }
 

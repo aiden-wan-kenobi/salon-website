@@ -1,32 +1,17 @@
 ---
+import { colorServices } from '../../data/hairServices';
 import ServicePage from '../../components/salon-services/ServicePage.astro';
 import { hairColorFAQs } from '../../data/faqs';
 
-const title = "Hair Color in Carmel, IN | Highlights, Gloss & Dimensional Color | Glow Salon & Spa";
-const description = "Hair color in Carmel, IN for highlights, dimensional color, glosses, glazes, gray coverage, and balayage consultations at Glow Salon & Spa in the Village of West Clay.";
-
-const colorServices = [
-  { serviceName: "Full Highlight w/Blow-dry", price: "Starting at $150" },
-  { serviceName: "Partial Highlight w/Blow-dry", price: "Starting at $135" },
-  { serviceName: "Full Highlight w/Haircut", price: "Starting at $185" },
-  { serviceName: "Partial Highlight w/Haircut", price: "Starting at $165" },
-  { serviceName: "Dimensional Color w/Blow-dry", price: "Starting at $140" },
-  { serviceName: "Dimensional Color w/Haircut", price: "Starting at $165" },
-  { serviceName: "All Over Color w/Blowout", price: "$130" },
-  { serviceName: "All Over Color w/Haircut", price: "$150" },
-  { serviceName: "New Growth Touch-up w/Blow-dry", price: "$110" },
-  { serviceName: "New Growth Touch-up w/Haircut", price: "$140" },
-  { serviceName: "Color Glaze w/Blow-dry", price: "$70" },
-  { serviceName: "Color Glaze w/Haircut", price: "$105" },
-  { serviceName: "Balayage", price: "Priced upon consultation" },
-];
+const title = "Hair Color & Highlights in Carmel, IN | Glow Salon & Spa";
+const description = "Compare partial and full highlights, gloss, gray coverage and dimensional color at Glow in Carmel. See prices with a haircut or blow-dry and book online.";
 ---
 
 <ServicePage
   title={title}
   description={description}
   pageTitle="Hair Color in Carmel, IN"
-  introText="Glow Salon & Spa offers hair color, highlights, dimensional color, color glazes, gray coverage, and balayage consultations in Carmel's Village of West Clay. If you are searching for hair color near me, highlights near me, or a low-maintenance Carmel color specialist, our stylists can help you choose the right service for your hair and schedule."
+  introText="At Glow Salon & Spa in Carmel’s Village of West Clay, a glaze with blow-dry is $70 and a root touch-up with blow-dry is $110. Partial highlights start at $135 and full highlights at $150 with a blow-dry."
   services={colorServices}
   faqs={hairColorFAQs}
   galleryHeading="Our Hair Color Work"
@@ -35,15 +20,16 @@ const colorServices = [
 >
   <section slot="introDetails" class="service-detail-grid" aria-labelledby="color-options-heading">
     <div>
-      <h2 id="color-options-heading">Highlights, glosses, gray coverage, and lived-in color</h2>
+      <h2 id="color-options-heading">Gloss, root touch-up or highlights?</h2>
       <p>
-        Color appointments are customized to your starting point, maintenance goals, and desired
-        brightness. Choose highlights for visible lift, dimensional color for depth and movement,
-        all-over color for an even refresh, or a color glaze for shine and tone between bigger visits.
+        If your highlights still look bright but the tone has faded, book a color glaze
+        for shine and tone. Allow about 45 minutes with a blow-dry or an hour with a cut.
+        For gray coverage at the roots, look for Color Retouch in our booking menu.
+        Plan on about two hours for a retouch or highlights.
       </p>
     </div>
     <div>
-      <h2>Best-Fit Color Services</h2>
+      <h2>Which color service should I book?</h2>
       <ul>
         <li><a href="#dimensional-color-w-blow-dry">Dimensional color for soft grow-out</a></li>
         <li><a href="#full-highlight-w-blow-dry">Full highlights for brighter blonde</a></li>
@@ -108,8 +94,8 @@ const colorServices = [
     font-family: 'Jost', sans-serif;
     font-size: 0.9rem;
     font-weight: 300;
-    color: var(--rose);
-    text-decoration: none;
+    color: var(--deep);
+    text-decoration: underline;
     transition: color 0.2s ease;
   }
 

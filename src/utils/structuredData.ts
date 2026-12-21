@@ -1,5 +1,4 @@
 import { BUSINESS_INFO, AREAS_SERVED } from "../config/constants";
-import { reviews } from "../data/reviews";
 import { teamMembers } from "../data/team";
 import { getCanonicalUrl } from "./seo";
 
@@ -39,12 +38,7 @@ export function generateWebsiteSchema() {
 export function generateHairSalonSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "HairSalon",
-    additionalType: [
-      "https://schema.org/BeautySalon",
-      "https://schema.org/NailSalon",
-      "https://schema.org/DaySpa",
-    ],
+    "@type": ["HairSalon", "NailSalon", "BeautySalon", "DaySpa"],
     "@id": `${BUSINESS_INFO.website}/#business`,
     name: BUSINESS_INFO.name,
     image: `${BUSINESS_INFO.website}/glow-salon-logo.webp`,
@@ -65,11 +59,6 @@ export function generateHairSalonSchema() {
       postalCode: BUSINESS_INFO.address.zip,
       addressCountry: BUSINESS_INFO.address.country,
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: BUSINESS_INFO.geo.latitude,
-      longitude: BUSINESS_INFO.geo.longitude,
-    },
     openingHoursSpecification: BUSINESS_INFO.openingHours.map((hours) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: hours.dayOfWeek,
@@ -84,26 +73,6 @@ export function generateHairSalonSchema() {
     areaServed: AREAS_SERVED,
     paymentAccepted: ["Cash", "Credit Card", "Check"],
     currenciesAccepted: "USD",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: BUSINESS_INFO.aggregateRating.ratingValue,
-      reviewCount: BUSINESS_INFO.aggregateRating.reviewCount,
-      bestRating: BUSINESS_INFO.aggregateRating.bestRating,
-      worstRating: BUSINESS_INFO.aggregateRating.worstRating,
-    },
-    review: reviews.slice(0, 3).map((r) => ({
-      "@type": "Review",
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: r.rating,
-        bestRating: 5,
-      },
-      author: {
-        "@type": "Person",
-        name: r.name,
-      },
-      reviewBody: r.text,
-    })),
     makesOffer: [
       {
         "@type": "Offer",

@@ -3,6 +3,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/blog/how-to-choose-the-right-haircut-for-your-face-shape-and-lifestyle/",
+      "destination": "/blog/how-to-choose-the-right-haircut/",
+      "permanent": true
+    },
+    {
       "source": "/products",
       "destination": "/services/",
       "permanent": true

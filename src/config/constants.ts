@@ -3,6 +3,19 @@
  * Single source of truth for all business-related data
  */
 
+const address = {
+  street: "1928 Rhettsbury St",
+  city: "Carmel",
+  state: "IN",
+  zip: "46032",
+  country: "US",
+  full: "1928 Rhettsbury St, Carmel, IN 46032, United States",
+};
+const mapAddress = encodeURIComponent(address.full);
+
+export const bookingUrl = "https://glowsalonwestclay.glossgenius.com/services";
+export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapAddress}`;
+
 export const BUSINESS_INFO = {
   name: "Glow Salon & Spa",
   phone: "317-846-3073",
@@ -10,19 +23,10 @@ export const BUSINESS_INFO = {
   email: "glowsalonwestclay@gmail.com",
   website: "https://glowsalonwestclay.com",
   priceRange: "$$",
-  googleMapsUrl: "https://www.google.com/maps/place/Glow+Salon+%26+Spa/@39.9245503,-86.1832597,17z",
-  address: {
-    street: "1928 Rhettsbury St",
-    city: "Carmel",
-    state: "IN",
-    zip: "46032",
-    country: "US",
-    full: "1928 Rhettsbury St, Carmel, IN 46032, United States",
-  },
-  geo: {
-    latitude: 39.924550,
-    longitude: -86.183260,
-  },
+  address,
+  googleMapsUrl: `https://www.google.com/maps/search/?api=1&query=${mapAddress}`,
+  directionsUrl,
+  mapEmbedUrl: `https://maps.google.com/maps?q=${mapAddress}&output=embed`,
   openingHours: [
     {
       dayOfWeek: "Tuesday",
@@ -49,7 +53,7 @@ export const BUSINESS_INFO = {
     facebook: "https://www.facebook.com/GlowSalonWestClay/",
     instagram: "https://www.instagram.com/glowsalonwestclay/",
   },
-  bookingUrl: "https://glowsalonwestclay.glossgenius.com/services",
+  bookingUrl,
   giftCardUrl: "https://glowsalonwestclay.glossgenius.com/shop/gift-cards",
   bridalConsultationUrl: "https://calendly.com/glowsalonwestclay/30min",
   formspreeId: "mkgjnwqo",
@@ -62,7 +66,7 @@ export const BUSINESS_INFO = {
   },
 };
 
-export const SITE_LAST_UPDATED = "2026-07-11";
+export const SITE_LAST_UPDATED = "2026-12-20";
 
 export const SERVICE_ROUTES = {
   hair: "/services/hair/",

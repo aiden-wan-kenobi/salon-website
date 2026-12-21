@@ -7,7 +7,8 @@ const description = "Waxing in Carmel, IN for brow waxing and lip waxing at Glow
 
 const waxingServices = [
   { serviceName: "Brow Wax", price: "$15" },
-  { serviceName: "Lip Wax", price: "$10" },
+  { serviceName: "Lip Wax", price: "$15" },
+  { serviceName: "Brow and Lip Wax", price: "$25" },
 ];
 ---
 
@@ -15,7 +16,7 @@ const waxingServices = [
   title={title}
   description={description}
   pageTitle="Waxing in Carmel, IN"
-  introText="Glow Salon & Spa offers brow waxing and lip waxing in Carmel's Village of West Clay. If you are searching for waxing near me, brow waxing near Carmel, or a quick lip wax you can add to another salon appointment, our team can help you book the right time."
+  introText="Book a brow or lip wax on its own at Glow Salon & Spa in Carmel’s Village of West Clay. For both areas, choose Brow and Lip Wax when booking online."
   services={waxingServices}
   faqs={waxingFAQs}
 >
@@ -89,8 +90,8 @@ const waxingServices = [
     font-family: 'Jost', sans-serif;
     font-size: 0.9rem;
     font-weight: 300;
-    color: var(--rose);
-    text-decoration: none;
+    color: var(--deep);
+    text-decoration: underline;
     transition: color 0.2s ease;
   }
 
