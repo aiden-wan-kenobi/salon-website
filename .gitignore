@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # local Claude/Codex worktrees and settings
 .claude/
+
+# local photo handoff and original media
+/marketing/glow-2026-12-20/

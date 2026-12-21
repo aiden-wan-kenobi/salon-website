@@ -1,6 +1,16 @@
 ---
+import { Image } from 'astro:assets';
+import platinumRoseLip from '../../assets/makeup/platinum-waves-rose-lip.webp';
+import brunetteSoftGlam from '../../assets/makeup/brunette-waves-soft-glam-blue-dress.webp';
+import shimmerEye from '../../assets/makeup/berry-curls-shimmer-eye.webp';
 import ServicePage from '../../components/salon-services/ServicePage.astro';
 import { makeupFAQs } from '../../data/faqs';
+
+const makeupLooks = [
+    { src: platinumRoseLip, alt: 'Platinum waves framing a face with defined eyes and rose lipstick', title: 'Rose lip' },
+    { src: brunetteSoftGlam, alt: 'Brunette waves with softly defined eyes, pink cheeks and neutral pink lips', title: 'Soft definition' },
+    { src: shimmerEye, alt: 'Berry-red curls framing shimmering eyeshadow, dark lashes and rose lips', title: 'Shimmering eyes' },
+];
 
 const title = "Waxing & Makeup in Carmel, IN | Brow Waxing, Lip Waxing & Glam | Glow Salon & Spa";
 const description = "Brow waxing, lip waxing, makeup touch-ups, and glam makeup application at Glow Salon & Spa in Carmel, Indiana's Village of West Clay.";
@@ -41,6 +51,20 @@ const waxing_makeup = [
         </div>
     </section>
 
+    <section slot="introDetails" class="makeup-looks" aria-labelledby="makeup-looks-heading">
+        <h2 id="makeup-looks-heading">Makeup inspiration</h2>
+        <ul>
+            {makeupLooks.map((look) => (
+                <li>
+                    <figure>
+                        <Image src={look.src} alt={look.alt} widths={[320, 480, 680]} sizes="(max-width: 600px) 90vw, 30vw" quality={86} loading="lazy" decoding="async" />
+                        <figcaption>{look.title}</figcaption>
+                    </figure>
+                </li>
+            ))}
+        </ul>
+    </section>
+
     <section class="related-services-section">
         <h2 class="related-heading">Related Services</h2>
         <ul class="related-list">
@@ -52,6 +76,48 @@ const waxing_makeup = [
 </ServicePage>
 
 <style>
+    .makeup-looks {
+        margin: 0 0 2rem;
+    }
+
+    .makeup-looks h2 {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.8rem;
+        font-weight: 300;
+        color: var(--deep);
+        margin: 0 0 1rem;
+    }
+
+    .makeup-looks ul {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .makeup-looks figure { margin: 0; }
+
+    .makeup-looks img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+    }
+
+    .makeup-looks figcaption {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        color: var(--deep);
+        font-size: 1.2rem;
+        padding-top: 0.4rem;
+    }
+
+    @media (max-width: 600px) {
+        .makeup-looks ul { grid-template-columns: 1fr; }
+    }
+
     .related-services-section {
         max-width: 720px;
         margin: 0 auto 3rem;

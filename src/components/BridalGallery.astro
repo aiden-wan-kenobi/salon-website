@@ -3,6 +3,8 @@
  * BridalGallery component
  * Links to the dedicated bridal photo gallery page
  */
+import { Image } from 'astro:assets';
+import pairedWeddingPortrait from '../assets/bridal/paired-wedding-bouquet-portrait.webp';
 import GalleryLink from './GalleryLink.astro';
 import StructuredData from './SEO/StructuredData.astro';
 import { BUSINESS_INFO } from '../config/constants';
@@ -22,8 +24,29 @@ const imageGallerySchema = {
 
 <StructuredData data={imageGallerySchema} />
 
+<Image
+    src={pairedWeddingPortrait}
+    alt="Two smiling women in blue floral and white lace dresses holding blue-and-white bouquets."
+    class="wedding-portrait"
+    widths={[320, 480, 680, 960]}
+    sizes="(max-width: 840px) calc(100vw - 40px), 800px"
+    quality={86}
+    loading="lazy"
+    decoding="async"
+/>
+
 <GalleryLink
     heading="Our Bridal Work"
     subtext="Real brides styled by the Glow Salon & Spa team"
     href="/services/bridal-gallery/"
 />
+
+<style>
+    .wedding-portrait {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+    }
+</style>
