@@ -92,16 +92,14 @@ const localReviewHighlights = reviews.filter((review) =>
     </div>
     <div class="intro-copy">
       <p>
-        If you are searching for a hair salon near me, a Carmel hair color specialist,
-        a nail salon in West Clay, or quick brow waxing close to the Village of West Clay,
-        Glow Salon & Spa brings hair, nails, makeup, waxing, and bridal services together
-        in one relaxed local studio.
+        Find Glow Salon &amp; Spa at {BUSINESS_INFO.address.full}.
+        <a href={BUSINESS_INFO.directionsUrl}>Get directions to the salon</a>
+        or check our <a href="/contact/">hours and contact details</a> before your visit.
       </p>
       <p>
-        Our strongest bookings include dimensional color, highlights, haircuts,
-        smoothing treatments, updos, bridal hair, and event styling. Clients visit
-        us from Carmel, Westfield, Zionsville, Fishers, Noblesville, and the greater
-        Indianapolis area.
+        Planning your first color appointment? Bring a photo of the shade you like
+        and tell your stylist how often you want to come back for touch-ups.
+        <a href="/team/">Meet our stylists and nail technician</a> before you book.
       </p>
     </div>
   </section>
@@ -341,7 +339,13 @@ const localReviewHighlights = reviews.filter((review) =>
     align-items: start;
   }
 
+  .intro-copy a {
+    color: var(--deep);
+    text-decoration: underline;
+  }
+
   .intro-copy p {
+    color: var(--deep);
     margin: 0 0 1rem;
   }
 

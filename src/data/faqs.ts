@@ -8,7 +8,7 @@ import type { FAQItem } from "../utils/structuredData";
 export const hairFAQs: FAQItem[] = [
   {
     question: "How much does a women's haircut cost at Glow Salon in Carmel?",
-    answer: "Women's haircuts at Glow Salon & Spa start at $55 for short hair and $65 for long hair, which includes a blow-dry. Men's haircuts are $35 and children's haircuts (12 and under) are $30.",
+    answer: "Women's haircuts at Glow Salon & Spa start at $55 for short hair and $65 for long hair, which includes a blow-dry. Men's haircuts are $35 and children's haircuts (12 and under) are $35.",
   },
   {
     question: "What is balayage and how much does it cost?",
@@ -16,15 +16,11 @@ export const hairFAQs: FAQItem[] = [
   },
   {
     question: "How long does a keratin smoothing treatment last?",
-    answer: "Our full keratin smoothing treatment ($275) lasts 3 to 5 months. We also offer an express version ($150) that lasts 4 to 6 weeks, perfect if you want to try the treatment before committing to the full service.",
+    answer: "Our full keratin smoothing treatment (from $275) lasts 3 to 5 months. We also offer an express version ($150) that lasts 4 to 6 weeks, perfect if you want to try the treatment before committing to the full service.",
   },
   {
     question: "Do I need an appointment or do you accept walk-ins?",
     answer: "We recommend booking an appointment to ensure availability with your preferred stylist. You can book online through our website or call us at (317) 846-3073. Walk-ins are welcome based on availability.",
-  },
-  {
-    question: "Are you a hair salon near the Village of West Clay?",
-    answer: "Yes. Glow Salon & Spa is located in the Village of West Clay at 1928 Rhettsbury St in Carmel, IN. We are a convenient hair salon for clients near West Clay, Westfield, Zionsville, Fishers, Noblesville, and northwest Indianapolis.",
   },
   {
     question: "What hair coloring services do you offer?",
@@ -37,10 +33,6 @@ export const hairFAQs: FAQItem[] = [
   {
     question: "Where is Glow Salon & Spa located?",
     answer: "Glow Salon & Spa is located at 1928 Rhettsbury St in the Village of West Clay, Carmel, IN 46032. We serve clients from Carmel, Westfield, Fishers, Noblesville, Zionsville, and the greater Indianapolis area.",
-  },
-  {
-    question: "What is the best hair salon in Carmel, Indiana?",
-    answer: "Glow Salon & Spa is a top-rated hair salon in Carmel, Indiana with a 4.6-star Google rating. Located in the Village of West Clay, we offer haircuts, color, balayage, highlights, keratin treatments, and extensions. We serve clients from Carmel, Westfield, Fishers, Noblesville, and the greater Indianapolis area.",
   },
 ];
 
@@ -66,7 +58,7 @@ export const nailFAQs: FAQItem[] = [
     answer: "Please call us at (317) 846-3073 to discuss custom nail designs. Our nail technician Emily can help you create a look that fits your style.",
   },
   {
-    question: "Where is the best nail salon near the Village of West Clay?",
+    question: "Where can I find Glow in the Village of West Clay?",
     answer: "Glow Salon & Spa is located right in the Village of West Clay at 1928 Rhettsbury St, Carmel, IN 46032. We offer classic manicures, gel manicures, dip manicures, and pedicures. Call us at (317) 846-3073 to book your appointment.",
   },
   {
@@ -82,11 +74,11 @@ export const nailFAQs: FAQItem[] = [
 export const makeupFAQs: FAQItem[] = [
   {
     question: "What is the difference between a makeup touch-up and a glam application?",
-    answer: "A makeup touch-up ($50) is a lighter service perfect for quick refreshes or everyday looks. A glam makeup application ($90) is a full-face service ideal for special events, date nights, or photo sessions.",
+    answer: "A makeup touch-up ($50) is a lighter service perfect for quick refreshes or everyday looks. A glam makeup application ($100) is a full-face service ideal for special events, date nights, or photo sessions.",
   },
   {
     question: "How much does a brow wax cost?",
-    answer: "A brow wax at Glow Salon & Spa is $15 and a lip wax is $10. These are quick services that can often be added to another appointment.",
+    answer: "A brow wax at Glow Salon & Spa is $15 and a lip wax is $15. These are quick services that can often be added to another appointment.",
   },
   {
     question: "Should I arrive with a clean face for makeup services?",
@@ -98,7 +90,7 @@ export const makeupFAQs: FAQItem[] = [
   },
   {
     question: "Where can I get a brow wax in Carmel, Indiana?",
-    answer: "Glow Salon & Spa offers brow waxing for $15 and lip waxing for $10 in the Village of West Clay, Carmel, Indiana. These are quick services that can often be added to another appointment. Call (317) 846-3073 to schedule.",
+    answer: "Glow Salon & Spa offers brow waxing for $15 and lip waxing for $15 in the Village of West Clay, Carmel, Indiana. These are quick services that can often be added to another appointment. Call (317) 846-3073 to schedule.",
   },
 ];
 
@@ -132,7 +124,7 @@ export const haircutFAQs: FAQItem[] = [
   },
   {
     question: "How much is a haircut at Glow Salon & Spa?",
-    answer: "Women's short haircuts with blow-dry are $55, women's long haircuts with blow-dry are $65, men's haircuts are $35, and children's haircuts for ages 12 and under are $30.",
+    answer: "Women's short haircuts with blow-dry are $55, women's long haircuts with blow-dry are $65, men's haircuts are $35, and children's haircuts for ages 12 and under are $35.",
   },
   {
     question: "Do you offer blowouts with haircuts?",
@@ -155,7 +147,7 @@ export const waxingFAQs: FAQItem[] = [
   },
   {
     question: "How much is brow waxing or lip waxing?",
-    answer: "Brow waxing is $15 and lip waxing is $10 at Glow Salon & Spa.",
+    answer: "Brow waxing is $15 and lip waxing is $15 at Glow Salon & Spa.",
   },
   {
     question: "Can I add waxing to another salon appointment?",

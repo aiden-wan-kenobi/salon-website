@@ -1,27 +1,17 @@
 ---
+import { haircutServices } from '../../data/hairServices';
 import ServicePage from '../../components/salon-services/ServicePage.astro';
 import { haircutFAQs } from '../../data/faqs';
 
 const title = "Haircuts in Carmel, IN | Women's, Men's & Kids' Cuts | Glow Salon & Spa";
 const description = "Haircuts in Carmel, IN for women, men, and children at Glow Salon & Spa in the Village of West Clay. Book cuts, blowouts, shampoo styles, and event styling.";
-
-const haircutServices = [
-  { serviceName: "Women's Short Haircut & Blow-dry", price: "$55" },
-  { serviceName: "Women's Long Haircut & Blow-dry", price: "$65" },
-  { serviceName: "Men's Haircut", price: "$35" },
-  { serviceName: "Children's Haircut (12 and under)", price: "$30" },
-  { serviceName: "Shampoo & Style, Short Hair", price: "$35" },
-  { serviceName: "Shampoo & Style, Medium Hair", price: "$45" },
-  { serviceName: "Shampoo & Style, Long Hair", price: "$55" },
-  { serviceName: "Updo", price: "$80" },
-];
 ---
 
 <ServicePage
   title={title}
   description={description}
   pageTitle="Haircuts in Carmel, IN"
-  introText="Glow Salon & Spa offers women's haircuts, men's haircuts, children's haircuts, blowouts, shampoo styles, and updos in Carmel's Village of West Clay. If you are searching for a haircut near me or a hair salon near Carmel, our stylists can help you choose a cut that fits your face shape, texture, and daily routine."
+  introText="Book a cut for adults or children at Glow Salon & Spa in Carmel’s Village of West Clay. Choose a shampoo and style for a blowout without a cut, or an updo for a special event."
   services={haircutServices}
   faqs={haircutFAQs}
   galleryHeading="Haircuts, Color & Finished Styles"
@@ -102,8 +92,8 @@ const haircutServices = [
     font-family: 'Jost', sans-serif;
     font-size: 0.9rem;
     font-weight: 300;
-    color: var(--rose);
-    text-decoration: none;
+    color: var(--deep);
+    text-decoration: underline;
     transition: color 0.2s ease;
   }
 
