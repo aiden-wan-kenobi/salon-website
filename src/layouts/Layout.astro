@@ -4,6 +4,7 @@
  * Single Responsibility: Provide HTML structure and SEO metadata
  */
 import landingImage from '../assets/glow-salon-landing.webp';
+import CampaignAttribution from '../components/CampaignAttribution.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StructuredData from '../components/SEO/StructuredData.astro';
@@ -68,6 +69,7 @@ if (articlePublishedTime) {
 <!doctype html>
 <html lang="en" role="document">
 	<head>
+		<CampaignAttribution />
 		<!-- DNS Prefetch for external domains -->
 		<link rel="dns-prefetch" href="//www.googletagmanager.com">
 		<link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
@@ -96,10 +98,13 @@ if (articlePublishedTime) {
 		<script is:inline type="text/partytown" async src="https://www.googletagmanager.com/gtag/js?id=G-YJS85CR3ET"></script>
 		<script is:inline type="text/partytown">
 		  window.dataLayer = window.dataLayer || [];
-		  function gtag(){dataLayer.push(arguments);}
+		  window.gtag = function(){ window.dataLayer.push(arguments); };
 		  gtag('js', new Date());
 		
-		  gtag('config', 'G-YJS85CR3ET');
+		  gtag('config', 'G-YJS85CR3ET', {
+		    page_location: document.querySelector('link[rel="canonical"]').getAttribute('href') + location.search,
+		    page_referrer: document.referrer ? new URL(document.referrer).origin : ''
+		  });
 		</script>
 
 		<meta charset="UTF-8" />
