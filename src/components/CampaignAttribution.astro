@@ -1,0 +1,47 @@
+<!-- Run before analytics scripts can read the landing URL. -->
+<script is:inline>
+  (() => {
+    const landing = new URL(location.href);
+    const key = "glow.campaign.v1";
+    // Pilot naming vocabulary only. Never forward free text (including search terms).
+    const tokens = new Set(("glow salon westclay carmel in indy indianapolis local 2027 pilot " +
+      "google ads googleads instagram ig meta facebook fb paid social paidsocial cpc ppc " +
+      "search brand nonbrand bridal wedding hair haircuts color balayage nails makeup waxing " +
+      "services booking quote consultation feed story stories reel reels video image spring summer fall winter").split(" "));
+    function campaign(params) {
+      const safe = new URLSearchParams();
+      for (const [name, value] of params) {
+        if (params.getAll(name).length !== 1) continue;
+        if (/^utm_(source|medium|campaign|content|term)$/.test(name) &&
+            value.length <= 80 && value.toLowerCase().split(/[-_ ]/).every(t => tokens.has(t))) {
+          safe.set(name, value);
+        }
+        if (/^(gclid|gbraid|wbraid|fbclid)$/.test(name) &&
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z0-9_-]{16,256}$/.test(value) &&
+            !/\d{10}/.test(value.replace(/[-_]/g, ""))) {
+          safe.set(name, value);
+        }
+      }
+      return safe;
+    }
+
+    const current = campaign(landing.searchParams);
+    const tagged = [...landing.searchParams.keys()].some(k => /^(utm_|gclid|gbraid|wbraid|fbclid)/.test(k));
+    let attribution = current;
+    try {
+      if (tagged) sessionStorage.setItem(key, current.toString());
+      else attribution = campaign(new URLSearchParams(sessionStorage.getItem(key) || ""));
+    } catch { /* Storage may be blocked. Current-page attribution still works. */ }
+    document.documentElement.dataset.campaign = attribution.toString();
+
+    if (landing.pathname === "/contact/" && landing.searchParams.get("service") === "bridal") {
+      current.set("service", "bridal");
+    }
+    // Keep site anchors, excluding encoded text, email addresses and phone numbers.
+    if (!/^#[a-z][a-z0-9-]*$/i.test(landing.hash) || /\d{10}/.test(landing.hash.replace(/-/g, ""))) {
+      landing.hash = "";
+    }
+    landing.search = current.toString();
+    if (landing.href !== location.href) history.replaceState(history.state, "", landing);
+  })();
+</script>

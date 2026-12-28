@@ -6,31 +6,64 @@
 import { BUSINESS_INFO } from '../config/constants';
 ---
 
-<form action={`https://formspree.io/f/${BUSINESS_INFO.formspreeId}`} method="POST" class="contact-form">
+<form id="contact-form" action={`https://formspree.io/f/${BUSINESS_INFO.formspreeId}`} method="POST" class="contact-form">
     <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-    <label for="name">
-        <input type="text" name="name" placeholder="Name" required>
-    </label>
-
-    <label for="email">
-        <input type="email" name="email" placeholder="your@email.com" required>
-    </label>
-
-    <label for="message">
-        <textarea name="message" placeholder="What services are you interested in?" required></textarea>
-    </label>
-
+    <fieldset class="fields" aria-label="Contact details">
+        <label for="name">Name
+            <input id="name" type="text" name="name" autocomplete="name" required>
+        </label>
+        <label for="email">Email
+            <input id="email" type="email" name="email" autocomplete="email" required>
+        </label>
+        <label for="service">Service of interest
+            <select id="service" name="service" required aria-controls="bridal-details">
+                <option value="">Select a service</option>
+                <option value="hair">Haircuts & styling</option>
+                <option value="hair_color">Hair color</option>
+                <option value="nails">Nails</option>
+                <option value="makeup">Makeup</option>
+                <option value="waxing">Waxing</option>
+                <option value="bridal">Bridal hair & makeup</option>
+                <option value="general">General inquiry</option>
+            </select>
+        </label>
+        <fieldset id="bridal-details" hidden disabled>
+            <legend>Wedding details</legend>
+            <label for="date">Wedding date
+                <input id="date" type="date" name="wedding_date" required>
+            </label>
+            <label for="venue">Venue or city (enter TBD if undecided)
+                <input id="venue" name="venue" required pattern=".*\S.*">
+            </label>
+            <label for="party">Number of people needing services
+                <input id="party" name="party_count" type="number" min="1" step="1" required>
+            </label>
+            <label for="services">Wedding services
+                <select id="services" name="bridal_services" required>
+                    <option value="">Select services</option>
+                    <option>Hair and makeup</option>
+                    <option>Hair only</option>
+                    <option>Makeup only</option>
+                </select>
+            </label>
+            <label for="ready">Ready-by time (local)
+                <input id="ready" name="ready_by" type="time" required>
+            </label>
+        </fieldset>
+        <label for="message">Message
+            <textarea id="message" name="message" required></textarea>
+        </label>
+    </fieldset>
     <button type="submit">Submit</button>
+    <div role="status" tabindex="-1"></div>
+    <div role="alert" tabindex="-1"></div>
 </form>
 
 <script>
-    const form = document.querySelector('.contact-form') as HTMLFormElement;
-    form.addEventListener('submit', () => {
-        const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
-        button.disabled = true;
-        button.textContent = 'Sending...';
-    });
+    import { setupInquiry } from '../services/inquiry';
+    const form = document.querySelector<HTMLFormElement>('#contact-form');
+    if (form) setupInquiry(form);
 </script>
 
 <style>
@@ -47,26 +80,42 @@ import { BUSINESS_INFO } from '../config/constants';
         display: flex;
         flex-direction: column;
         gap: 1.25rem;
-        width: 320px;
+        width: min(100%, 380px);
+        box-sizing: border-box;
+        scroll-margin-top: 5rem;
         margin: auto;
         padding: 1.5rem;
         position: relative;
     }
 
-    input::placeholder,
-    textarea::placeholder {
-        color: var(--warm-gray);
-        font-size: 0.9rem;
+    fieldset:not([hidden]) {
+        display: grid;
+        gap: 1rem;
+        min-width: 0;
+        border: 1px solid var(--warm-gray);
+        margin: 0;
     }
 
+    .fields:not([hidden]) {
+        border: 0;
+        padding: 0;
+    }
+
+    .contact-form :focus-visible {
+        outline: 2px solid var(--deep);
+        outline-offset: 3px;
+    }
+
+    .contact-form select,
     .contact-form input,
     .contact-form textarea {
         width: 100%;
         border: none;
         border-bottom: 2px solid var(--blush);
         padding: 0.65rem 0.25rem;
-        font-size: 0.95rem;
-        outline: none;
+        font-size: 1rem;
+        box-sizing: border-box;
+        display: block;
         background: transparent;
         font-family: 'Jost', sans-serif;
         color: var(--deep);
@@ -80,7 +129,7 @@ import { BUSINESS_INFO } from '../config/constants';
 
     .contact-form textarea {
         height: 60px;
-        resize: none;
+        resize: vertical;
     }
 
     .contact-form button {
