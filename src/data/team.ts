@@ -5,6 +5,7 @@
 import jaredImage from "../assets/team/jared.webp";
 import lauraImage from "../assets/team/laura_brock.webp";
 import juliaImage from "../assets/team/julia_zeffner.webp";
+import brittanyImage from "../assets/team/brittany_pierce.webp";
 import emilyImage from "../assets/team/emily_saunders.webp";
 import hannahImage from "../assets/team/hannah_d.webp";
 
@@ -49,6 +50,16 @@ export const teamMembers: TeamMember[] = [
     image: juliaImage,
     publicImage: "julia_zeffner.webp",
     specialties: ["Bridal hair", "Wedding styles", "Hair color", "Makeup"],
+  },
+  {
+    id: "brittany-pierce",
+    name: "Brittany Pierce",
+    role: "Hair & Bridal Stylist",
+    description:
+      "Brittany offers haircuts, color, and balayage. For weddings, she styles bridal hair in everything from soft waves to polished updos.",
+    image: brittanyImage,
+    publicImage: "brittany_pierce.webp",
+    specialties: ["Hair color", "Balayage", "Updos", "Bridal styling"],
   },
   {
     id: "emily-saunders",
