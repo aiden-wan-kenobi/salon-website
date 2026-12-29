@@ -1,0 +1,84 @@
+.glow-menu {
+  color: var(--deep);
+  line-height: 1.6;
+  --cocoa: #794f40;
+  --petal: #f3e6dd;
+}
+.glow-menu .wrap {
+  width: min(88%, 960px);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.glow-menu :is(h1, h2, h3) {
+  font-weight: 500;
+  line-height: 1.08;
+  margin: 0;
+}
+.glow-menu h1 {
+  font-size: clamp(3.25rem, 6vw, 5.75rem);
+}
+.glow-menu h2 {
+  font-size: clamp(2.15rem, 4vw, 3.4rem);
+}
+.glow-menu h3 {
+  font-size: 1.85rem;
+}
+.glow-menu em {
+  color: var(--cocoa);
+}
+.glow-menu .eyebrow {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--cocoa);
+  margin: 0 0 0.85rem;
+}
+.glow-menu a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+}
+.glow-menu .action {
+  display: inline-block;
+  padding: 0.95rem 1.6rem;
+  background: var(--deep);
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.86rem;
+  letter-spacing: 0.07em;
+}
+.glow-menu .action:hover {
+  background: var(--cocoa);
+}
+.glow-menu [id] {
+  scroll-margin-top: 6rem;
+}
+.glow-menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 0;
+  cursor: pointer;
+  list-style: none;
+  gap: 1rem;
+  font-size: 1.15rem;
+}
+.glow-menu summary::-webkit-details-marker {
+  display: none;
+}
+.glow-menu summary::after {
+  content: "+";
+  color: var(--cocoa);
+  font:
+    1.5rem Georgia,
+    serif;
+}
+.glow-menu details[open] > summary::after {
+  content: "−";
+}
+.glow-menu summary:hover {
+  color: var(--cocoa);
+}
+.glow-menu details {
+  border-bottom: 1px solid #d5c2b8;
+}

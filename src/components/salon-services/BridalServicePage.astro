@@ -7,13 +7,14 @@ import Layout from "../../layouts/Layout.astro";
 import StructuredData from "../SEO/StructuredData.astro";
 import Breadcrumbs from "../SEO/Breadcrumbs.astro";
 import BridalTimingGuide from "./BridalTimingGuide.astro";
-import CalendlyButton from "../buttons/CalendlyButton.astro";
+import { Image } from "astro:assets";
+import portrait from "../../assets/bridal/wedding-bouquet-portrait.webp";
 import FAQSection from "../FAQSection.astro";
 import BridalGallery from "../BridalGallery.astro";
 import { generateBridalServiceSchema } from "../../utils/structuredData";
 import { BUSINESS_INFO } from "../../config/constants";
 import type { Service, FAQItem } from "../../utils/structuredData";
-import "../../styles/services.css";
+import "../../styles/menu.css";
 
 export interface Props {
   title: string;
@@ -34,21 +35,25 @@ const serviceStructuredData = generateBridalServiceSchema(
   services,
 );
 
-// Group services by type
-const hairServices = services.filter((service) =>
-  service.serviceName.includes("Hair"),
-);
-const makeupServices = services.filter((service) =>
-  service.serviceName.includes("Makeup"),
-);
-
+function rate(name: string) {
+  const service = services.find((item) => item.serviceName === name);
+  if (!service) throw new Error("Missing bridal rate for " + name);
+  return service.price;
+}
+const individual = [
+  { label: "With trial", price: rate("Bridal Hair with Trial") },
+  { label: "Wedding day only", price: rate("Bridal Hair no Trial") },
+];
 const packages = [
-  { name: "Classic", detail: "Wedding day and both trials", price: 495 },
-  { name: "Essential", detail: "Wedding day only", price: 315 },
   {
-    name: "Bridesmaids & mothers",
-    detail: "Per person, wedding day only",
-    price: 200,
+    name: "Classic",
+    detail: "Hair and makeup on your wedding day, plus a trial for each.",
+    price: 495,
+  },
+  {
+    name: "Essential",
+    detail: "Hair and makeup on your wedding day, without a trial.",
+    price: 315,
   },
 ];
 ---
@@ -63,171 +68,236 @@ const packages = [
     ]}
   />
 
-  <article>
-    <h1>Bridal hair &amp; makeup in Carmel, Indiana</h1>
-    <p>{introText}</p>
-    <div class="actions">
-      <a class="quote" href="/contact/?service=bridal#contact-form">
-        Request a wedding quote
-      </a>
-      <a href="#wedding-day-timing">Plan your timeline ↓</a>
-      <a href="/services/bridal-gallery/">View bridal gallery →</a>
-    </div>
-    <section id="bridal-packages">
-      <h2>Hair &amp; makeup packages</h2>
-      <p>
-        Each package includes both services. A 20% gratuity applies to every
-        bridal invoice. Travel is $1 per mile round trip.
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Package</th>
-            <th scope="col">Base</th>
-            <th scope="col">With gratuity</th>
-          </tr>
-        </thead>
-        <tbody>
-          {packages.map((pkg) => (
-            <tr>
-              <th scope="row">
-                {pkg.name}
-                <small>{pkg.detail}</small>
-              </th>
-              <td>${pkg.price}</td>
-              <td>${Math.round(pkg.price * 1.2)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p>
-        Totals exclude travel. For hair or makeup alone, see individual rates
-        below.
-      </p>
-    </section>
-    <section>
-      <h2>Individual services</h2>
-      <p>Per person, before gratuity and travel.</p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Wedding party</th>
-            <th scope="col">Hair</th>
-            <th scope="col">Makeup</th>
-          </tr>
-        </thead>
-        <tbody>
-          {hairServices.map((hair) => (
-            <tr>
-              <th scope="row">
-                {hair.serviceName
-                  .replace("Bridal Hair with Trial", "Bride with trial")
-                  .replace("Bridal Hair no Trial", "Bride without trial")
-                  .replace(" Hair", "")}
-              </th>
-              <td>{hair.price}</td>
-              <td>
-                {
-                  makeupServices.find(
-                    (m) =>
-                      m.serviceName ===
-                      hair.serviceName.replace("Hair", "Makeup"),
-                  )?.price
-                }
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
-    <BridalTimingGuide />
-    <section>
-      <h2>Check your wedding date</h2>
-      <p>
-        Share your date, location, party size and the time everyone needs to be
-        ready.
-      </p>
-      <div class="actions">
-        <a class="quote" href="/contact/?service=bridal#contact-form">
-          Request a quote
+  <div class="glow-menu">
+    <header class="hero">
+      <div class="copy">
+        <p class="eyebrow">Weddings · Carmel, Indiana</p>
+        <h1>
+          Bridal hair
+          <br />
+          <em>&amp; makeup</em>
+        </h1>
+        <p>{introText}</p>
+        <a class="action" href="/contact/?service=bridal#contact-form">
+          Request a wedding quote
         </a>
-        <CalendlyButton
-          href={BUSINESS_INFO.bridalConsultationUrl}
-          label="Schedule Consultation"
-          variant="secondary"
-        />
-        <a href="tel:+13178463073">Call (317) 846-3073</a>
+        <a href="#bridal-packages">See pricing ↓</a>
+        <a href="/services/bridal-gallery/">Bridal gallery →</a>
+      </div>
+      <Image
+        src={portrait}
+        alt="Bride with soft face-framing curls and a blue and white bouquet"
+        widths={[480, 800, 1200]}
+        sizes="(max-width: 680px) 100vw, 45vw"
+        loading="eager"
+      />
+    </header>
+    <section class="wrap" id="bridal-packages">
+      <p class="eyebrow">For the bride</p>
+      <h2>
+        Hair &amp; makeup <em>packages</em>
+      </h2>
+      <div class="pairs">
+        {packages.map((pkg) => (
+          <div class="offer">
+            <h3>{pkg.name}</h3>
+            <p>{pkg.detail}</p>
+            <div class="amount">${pkg.price}</div>
+            <span>${Math.round(pkg.price * 1.2)} with gratuity</span>
+          </div>
+        ))}
+      </div>
+      <p class="fees">
+        We add 20% gratuity to all bridal invoices. On-site travel is $1 per
+        mile for the round trip, billed separately.
+      </p>
+      <details>
+        <summary>Just hair or makeup for the bride</summary>
+        <p>Prices are per service, before gratuity.</p>
+        {individual.map((rate) => (
+          <div class="rate">
+            {rate.label}
+            <strong>{rate.price}</strong>
+          </div>
+        ))}
+      </details>
+    </section>
+    <section class="party">
+      <div class="wrap">
+        <p class="eyebrow">For your wedding party</p>
+        <h2>
+          Bridesmaids <em>&amp; mothers</em>
+        </h2>
+        <p>Wedding-day rates per person</p>
+        <div class="rate">
+          Hair and makeup <strong>$200</strong>
+        </div>
+        <div class="rate">
+          Hair only <strong>{rate("Bridesmaid Hair")}</strong>
+        </div>
+        <div class="rate">
+          Makeup only <strong>{rate("Bridesmaid Makeup")}</strong>
+        </div>
+        <div class="rate">
+          Flower girl · hair or makeup{" "}
+          <strong>{rate("Flower Girl Hair")} each</strong>
+        </div>
+        <p class="fees">
+          Prices above are before gratuity. With 20% gratuity, the $200 package
+          is $240 per person.
+        </p>
       </div>
     </section>
+    <div class="wrap planning">
+      <BridalTimingGuide />
+    </div>
+    <section class="inquiry">
+      <div class="wrap">
+        <h2>
+          Let’s plan <em>your morning.</em>
+        </h2>
+        <p>
+          Send us your date, venue, party size and ready-by time. We’ll help you
+          plan the details.
+        </p>
+        <a class="action" href="/contact/?service=bridal#contact-form">
+          Request a quote
+        </a>
+        <div>
+          <a href={BUSINESS_INFO.bridalConsultationUrl}>
+            Schedule a consultation
+          </a>{" "}
+          · <a href="tel:+13178463073">Call (317) 846-3073</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="more">
     <BridalGallery />
     {faqs?.length && <FAQSection faqs={faqs} />}
     <slot />
-  </article>
+  </div>
 </Layout>
 <style>
-  article {
-    max-width: 900px;
-    padding: 2rem 5% 5rem;
-    margin: auto;
-    color: var(--deep);
-    line-height: 1.6;
-  }
-  h1,
-  h2 {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 500;
-    line-height: 1.1;
-    margin: 0 0 1rem;
-  }
-  h1 {
-    font-size: clamp(2.7rem, 6vw, 4.6rem);
-  }
-  h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
-  }
-  section {
-    margin: 3rem 0;
-    scroll-margin-top: 7rem;
-  }
-  .actions {
-    display: flex;
-    gap: 1rem;
+  .hero {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    background: var(--petal);
     align-items: center;
-    flex-wrap: wrap;
-    margin: 1.5rem 0;
   }
-  a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .hero img {
+    width: 100%;
+    height: 100%;
+    max-height: 650px;
+    object-fit: cover;
+    object-position: center 30%;
   }
-  .quote {
+  .copy {
+    padding: 3rem 8%;
+    max-width: 530px;
+    justify-self: end;
+  }
+  .copy p:not(.eyebrow),
+  .inquiry p {
+    font-size: 1.12rem;
+    max-width: 26em;
+    margin: 1.4rem auto 1.65rem 0;
+  }
+  .copy a:not(.action) {
+    display: inline-block;
+    margin: 1rem 0 0 1rem;
+  }
+  .pairs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .offer {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 3px solid var(--rose);
+  }
+  .offer p {
+    margin: 0.65rem 0 1.2rem;
+  }
+  .amount {
+    font:
+      500 2.5rem "Cormorant Garamond",
+      Georgia,
+      serif;
+    margin-top: auto;
+  }
+  .offer span,
+  .fees {
+    color: #654d42;
+    font-size: 0.98rem;
+  }
+  .fees {
+    margin: 1.4rem 0;
+  }
+  .rate {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid #dbc8bd;
+  }
+  strong {
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .party {
+    background: var(--petal);
+  }
+  .party .wrap,
+  .planning,
+  .more {
+    max-width: 780px;
+  }
+  .inquiry {
+    text-align: center;
     background: var(--deep);
     color: var(--cream);
-    padding: 0.8rem 1rem;
-    text-decoration: none;
   }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
-    margin: 1rem 0;
+  .inquiry em {
+    color: var(--blush);
   }
-  th,
-  td {
-    text-align: right;
-    padding: 0.95rem 0.4rem;
-    border-bottom: 1px solid #decfca;
+  .inquiry .action {
+    background: var(--blush);
+    color: var(--deep);
+    margin-bottom: 1rem;
   }
-  th:first-child {
-    text-align: left;
-    width: 50%;
+  .inquiry p {
+    margin-inline: auto;
   }
-  thead {
-    background: var(--cream);
+  .more {
+    width: 88%;
+    margin: 4rem auto;
   }
-  small {
-    display: block;
-    font-weight: 400;
+  @media (max-width: 680px) {
+    .hero,
+    .pairs {
+      grid-template-columns: 1fr;
+    }
+    .hero img {
+      grid-row: 1;
+      height: clamp(210px, 62vw, 320px);
+      object-position: center 15%;
+    }
+    .copy {
+      padding: 2rem 6%;
+      justify-self: start;
+    }
+    .copy a:not(.action) {
+      margin: 1rem 1rem 0 0;
+      display: inline-block;
+    }
+    .pairs {
+      gap: 1rem;
+    }
   }
 </style>
