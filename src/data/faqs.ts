@@ -8,7 +8,7 @@ import type { FAQItem } from "../utils/structuredData";
 export const hairFAQs: FAQItem[] = [
   {
     question: "How much does a women's haircut cost at Glow Salon in Carmel?",
-    answer: "Women's haircuts at Glow Salon & Spa start at $55 for short hair and $65 for long hair, which includes a blow-dry. Men's haircuts are $35 and children's haircuts (12 and under) are $35.",
+    answer: "A women’s haircut and style is $60. Men’s and children’s haircuts are $35. A children’s express trim is $25.",
   },
   {
     question: "What is balayage and how much does it cost?",
@@ -16,7 +16,7 @@ export const hairFAQs: FAQItem[] = [
   },
   {
     question: "How long does a keratin smoothing treatment last?",
-    answer: "Our full keratin smoothing treatment (from $275) lasts 3 to 5 months. We also offer an express version ($150) that lasts 4 to 6 weeks, perfect if you want to try the treatment before committing to the full service.",
+    answer: "Our full keratin smoothing treatment (from $285) lasts 3 to 5 months. We also offer an express version ($150) that lasts 4 to 6 weeks, perfect if you want to try the treatment before committing to the full service.",
   },
   {
     question: "Do I need an appointment or do you accept walk-ins?",
@@ -24,7 +24,7 @@ export const hairFAQs: FAQItem[] = [
   },
   {
     question: "What hair coloring services do you offer?",
-    answer: "We offer a full range of color services including full and partial highlights, dimensional color, all-over color, color glaze, balayage, and new growth touch-ups. Prices start at $70 for a color glaze and vary based on the service and whether it includes a haircut or blow-dry.",
+    answer: "We offer a full range of color services including full and partial highlights, dimensional color, all-over color, color glaze, balayage, and new growth touch-ups. Prices start at $75 for a color glaze and vary based on the service and whether it includes a haircut or blow-dry.",
   },
   {
     question: "Can I book a haircut and color appointment together?",
@@ -39,7 +39,7 @@ export const hairFAQs: FAQItem[] = [
 export const nailFAQs: FAQItem[] = [
   {
     question: "What types of manicures do you offer?",
-    answer: "We offer three types of manicures: a classic manicure ($30), a gel manicure ($50), and a dip manicure ($60). Each includes nail shaping, cuticle care, and polish application.",
+    answer: "We offer three types of manicures: a classic manicure ($32), a gel manicure ($50), and a dip manicure ($60). Each includes nail shaping, cuticle care, and polish application.",
   },
   {
     question: "What is the difference between gel and dip manicures?",
@@ -47,7 +47,7 @@ export const nailFAQs: FAQItem[] = [
   },
   {
     question: "What is included in a spa pedicure?",
-    answer: "Our spa pedicure ($65) includes a relaxing foot soak, exfoliation, cuticle care, nail shaping, a moisturizing massage, and your choice of polish. Our classic pedicure ($55) includes the essentials for beautiful, well-groomed feet.",
+    answer: "Our spa pedicure ($68) includes a relaxing foot soak, exfoliation, cuticle care, nail shaping, a moisturizing massage, and your choice of polish. Our classic pedicure ($55) includes the essentials for beautiful, well-groomed feet.",
   },
   {
     question: "How often should I get a manicure or pedicure?",
@@ -74,11 +74,11 @@ export const nailFAQs: FAQItem[] = [
 export const makeupFAQs: FAQItem[] = [
   {
     question: "What is the difference between a makeup touch-up and a glam application?",
-    answer: "A makeup touch-up ($50) is a lighter service perfect for quick refreshes or everyday looks. A glam makeup application ($100) is a full-face service ideal for special events, date nights, or photo sessions.",
+    answer: "A makeup touch-up ($50) is a lighter service perfect for quick refreshes or everyday looks. A glam makeup application ($105) is a full-face service ideal for special events, date nights, or photo sessions.",
   },
   {
     question: "How much does a brow wax cost?",
-    answer: "A brow wax at Glow Salon & Spa is $15 and a lip wax is $15. These are quick services that can often be added to another appointment.",
+    answer: "Brow shaping at Glow Salon & Spa is $20 and a lip wax is $15. These are quick services that can often be added to another appointment.",
   },
   {
     question: "Should I arrive with a clean face for makeup services?",
@@ -90,7 +90,7 @@ export const makeupFAQs: FAQItem[] = [
   },
   {
     question: "Where can I get a brow wax in Carmel, Indiana?",
-    answer: "Glow Salon & Spa offers brow waxing for $15 and lip waxing for $15 in the Village of West Clay, Carmel, Indiana. These are quick services that can often be added to another appointment. Call (317) 846-3073 to schedule.",
+    answer: "Glow Salon & Spa offers brow shaping for $20 and lip waxing for $15 in the Village of West Clay, Carmel, Indiana. These are quick services that can often be added to another appointment. Call (317) 846-3073 to schedule.",
   },
 ];
 
@@ -109,7 +109,7 @@ export const hairColorFAQs: FAQItem[] = [
   },
   {
     question: "How much does hair color cost at Glow Salon & Spa?",
-    answer: "Color glaze starts at $70, all-over color starts at $130, dimensional color starts at $140, and highlights start at $135. Balayage is priced upon consultation.",
+    answer: "Color glaze starts at $75, all-over color starts at $135, dimensional color starts at $145, and partial highlights start at $140. Balayage is priced upon consultation.",
   },
   {
     question: "Can I book a color consultation before choosing a service?",
@@ -124,7 +124,7 @@ export const haircutFAQs: FAQItem[] = [
   },
   {
     question: "How much is a haircut at Glow Salon & Spa?",
-    answer: "Women's short haircuts with blow-dry are $55, women's long haircuts with blow-dry are $65, men's haircuts are $35, and children's haircuts for ages 12 and under are $35.",
+    answer: "A women’s haircut and style is $60. Men’s and children’s haircuts are $35. A children’s express trim is $25.",
   },
   {
     question: "Do you offer blowouts with haircuts?",
@@ -147,7 +147,7 @@ export const waxingFAQs: FAQItem[] = [
   },
   {
     question: "How much is brow waxing or lip waxing?",
-    answer: "Brow waxing is $15 and lip waxing is $15 at Glow Salon & Spa.",
+    answer: "Brow shaping is $20 and lip waxing is $15 at Glow Salon & Spa.",
   },
   {
     question: "Can I add waxing to another salon appointment?",

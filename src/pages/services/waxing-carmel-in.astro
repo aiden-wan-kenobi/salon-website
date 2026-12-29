@@ -1,15 +1,12 @@
 ---
+import { waxingGroups } from '../../data/menu';
 import ServicePage from '../../components/salon-services/ServicePage.astro';
 import { waxingFAQs } from '../../data/faqs';
 
 const title = "Waxing in Carmel, IN | Brow Waxing & Lip Waxing | Glow Salon & Spa";
 const description = "Waxing in Carmel, IN for brow waxing and lip waxing at Glow Salon & Spa in the Village of West Clay. Book a quick wax or add it to another salon service.";
 
-const waxingServices = [
-  { serviceName: "Brow Wax", price: "$15" },
-  { serviceName: "Lip Wax", price: "$15" },
-  { serviceName: "Brow and Lip Wax", price: "$25" },
-];
+
 ---
 
 <ServicePage
@@ -17,7 +14,7 @@ const waxingServices = [
   description={description}
   pageTitle="Waxing in Carmel, IN"
   introText="Book a brow or lip wax on its own at Glow Salon & Spa in Carmel’s Village of West Clay. For both areas, choose Brow and Lip Wax when booking online."
-  services={waxingServices}
+  groups={waxingGroups}
   faqs={waxingFAQs}
 >
   <section slot="introDetails" class="service-detail-grid" aria-labelledby="waxing-carmel-heading">
@@ -32,7 +29,7 @@ const waxingServices = [
     <div>
       <h2>Waxing Appointments</h2>
       <ul>
-        <li><a href="#brow-wax">Brow wax</a></li>
+        <li><a href="#brow-shaping">Brow wax</a></li>
         <li><a href="#lip-wax">Lip wax</a></li>
         <li><a href="/services/makeup/">Makeup touch-ups and glam applications</a></li>
         <li><a href="/services/nails/">Nails, manicures, and pedicures</a></li>

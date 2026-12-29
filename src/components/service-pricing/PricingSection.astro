@@ -18,52 +18,33 @@ const serviceId = serviceName
   .replace(/^-|-$/g, "");
 ---
 
-<div id={serviceId} class="service-container">
-  <h3 class="service-name">{serviceName}</h3>
-  {description && <p class={`description ${description.includes('Travel fee') ? 'travel-fee' : ''}`}>{description}</p>}
-  <p class="price">
-    {price}
-  </p>
+<div id={serviceId} class="entry">
+  <div>
+    {serviceName}
+    {description && <small>{description}</small>}
+  </div>
+  <strong>{price}</strong>
 </div>
-
-
 <style>
-    .service-container {
-        display: flex;
-        flex-direction: column;
-        width: 90%;
-        padding-left: 20px;
-        margin-bottom: 0;
-    }
-
-    .service-name {
-        color: var(--deep);
-        font-family: 'Cormorant Garamond', 'Georgia', serif;
-        font-size: 1.15rem;
-        font-weight: 400;
-        margin-bottom: 0;
-        max-width: 85%;
-    }
-
-    .description {
-        font-family: 'Jost', sans-serif;
-        font-size: 0.85rem;
-        font-weight: 300;
-        color: var(--deep);
-        margin-bottom: 0;
-    }
-
-    .travel-fee {
-        font-family: 'Jost', sans-serif;
-        font-size: 0.85rem;
-        font-weight: 400;
-        color: var(--deep);
-    }
-
-    .price {
-      font-family: 'Jost', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 400;
-      color: var(--deep);
-    }
+  .entry {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid #decfca;
+    color: var(--deep);
+    scroll-margin-top: 8rem;
+    line-height: 1.4;
+    font-size: 1rem;
+  }
+  small {
+    display: block;
+    color: #695858;
+    margin-top: 0.2rem;
+  }
+  strong {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
 </style>

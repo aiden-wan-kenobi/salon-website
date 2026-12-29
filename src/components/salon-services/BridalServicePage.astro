@@ -3,430 +3,231 @@
  * BridalServicePage component
  * Single Responsibility: Display bridal service page with enhanced SEO and pricing
  */
-import PricingSection from '../service-pricing/PricingSection.astro';
-import Layout from '../../layouts/Layout.astro';
-import StructuredData from '../SEO/StructuredData.astro';
-import Breadcrumbs from '../SEO/Breadcrumbs.astro';
-import SectionHeader from '../SectionHeader.astro';
-import BridalPackageCard from './BridalPackageCard.astro';
-import BridalTimingGuide from './BridalTimingGuide.astro';
-import CalendlyButton from '../buttons/CalendlyButton.astro';
-import FAQSection from '../FAQSection.astro';
-import BridalGallery from '../BridalGallery.astro';
-import { generateBridalServiceSchema } from '../../utils/structuredData';
-import { BUSINESS_INFO } from '../../config/constants';
-import type { Service, FAQItem } from '../../utils/structuredData';
-import '../../styles/services.css';
+import Layout from "../../layouts/Layout.astro";
+import StructuredData from "../SEO/StructuredData.astro";
+import Breadcrumbs from "../SEO/Breadcrumbs.astro";
+import BridalTimingGuide from "./BridalTimingGuide.astro";
+import CalendlyButton from "../buttons/CalendlyButton.astro";
+import FAQSection from "../FAQSection.astro";
+import BridalGallery from "../BridalGallery.astro";
+import { generateBridalServiceSchema } from "../../utils/structuredData";
+import { BUSINESS_INFO } from "../../config/constants";
+import type { Service, FAQItem } from "../../utils/structuredData";
+import "../../styles/services.css";
 
 export interface Props {
-    title: string;
-    description: string;
-    pageTitle: string;
-    introText: string;
-    services: Service[];
-    faqs?: FAQItem[];
+  title: string;
+  description: string;
+  pageTitle: string;
+  introText: string;
+  services: Service[];
+  faqs?: FAQItem[];
 }
 
-const { title, description, pageTitle, introText, services, faqs } = Astro.props;
+const { title, description, pageTitle, introText, services, faqs } =
+  Astro.props;
 
 // Generate comprehensive structured data for wedding services
-const serviceStructuredData = generateBridalServiceSchema(pageTitle, description, services);
+const serviceStructuredData = generateBridalServiceSchema(
+  pageTitle,
+  description,
+  services,
+);
 
 // Group services by type
-const hairServices = services.filter(service => service.serviceName.includes('Hair'));
-const makeupServices = services.filter(service => service.serviceName.includes('Makeup'));
-const additionalServices = services.filter(service => service.serviceName.includes('On-Site'));
+const hairServices = services.filter((service) =>
+  service.serviceName.includes("Hair"),
+);
+const makeupServices = services.filter((service) =>
+  service.serviceName.includes("Makeup"),
+);
 
-const bridalPackages = [
-    {
-        name: "Classic Bridal Package",
-        price: "$495",
-        services: [
-            "Bridal Hair with Trial ($275)",
-            "Bridal Makeup with Trial ($275)",
-        ],
-        bundleValue: "Bundle value $550",
-        savings: "→ Save $55",
-        featured: true
-    },
-    {
-        name: "Essential Bridal Package",
-        price: "$315",
-        services: [
-            "Bridal Hair no Trial ($165)",
-            "Bridal Makeup no Trial ($165)",
-        ],
-        bundleValue: "Bundle value $330",
-        savings: "→ Save $15",
-    },
-    {
-        name: "Bridesmaid Bundle",
-        price: "$200",
-        priceSuffix: "/person",
-        services: [
-            "Bridesmaid Hair ($105)",
-            "Bridesmaid Makeup ($105)",
-        ],
-        bundleValue: "Bundle value $210",
-        savings: "→ Save $10",
-    },
-    {
-        name: "Moms Bundle",
-        price: "$200",
-        priceSuffix: "/person",
-        services: [
-            "Mother Hair ($105)",
-            "Mother Makeup ($105)",
-        ],
-        bundleValue: "Bundle value $210",
-        savings: "→ Save $10",
-    },
+const packages = [
+  { name: "Classic", detail: "Wedding day and both trials", price: 495 },
+  { name: "Essential", detail: "Wedding day only", price: 315 },
+  {
+    name: "Bridesmaids & mothers",
+    detail: "Per person, wedding day only",
+    price: 200,
+  },
 ];
 ---
 
 <Layout title={title} description={description}>
-    <StructuredData data={serviceStructuredData} />
-    <Breadcrumbs items={[
-        { name: "Home", url: BUSINESS_INFO.website },
-        { name: "Services", url: `${BUSINESS_INFO.website}/services` },
-        { name: pageTitle, url: Astro.url.href },
-    ]} />
+  <StructuredData data={serviceStructuredData} />
+  <Breadcrumbs
+    items={[
+      { name: "Home", url: BUSINESS_INFO.website },
+      { name: "Services", url: `${BUSINESS_INFO.website}/services` },
+      { name: pageTitle, url: Astro.url.href },
+    ]}
+  />
 
-    
-    <div class="service-page">
-        <div class="service-container">
-            <div class="service-content">
-                <h1>Bridal Hair &amp; Makeup in Carmel, Indiana</h1>
-                <p class="service-intro">{introText}</p>
-                <a class="timing-link" href="#wedding-day-timing">See wedding-day timing estimates <span aria-hidden="true">↓</span></a>
-
-                <!-- Bridal Photo Gallery -->
-                <BridalGallery />
-                
-                <!-- Bridal Packages Section -->
-                <section id="bridal-packages" class="bridal-packages-section">
-                    <SectionHeader text="Hair & Makeup Packages" level={2} className="left-align" />
-                    <div class="pricing-note">
-                        <h3>Bridal invoice gratuity</h3>
-                        <p>A 20% gratuity is added to every bridal invoice. Prices shown are before gratuity.</p>
-                    </div>
-                    <a class="timing-link" href="#wedding-day-timing">See how long hair and makeup take <span aria-hidden="true">↓</span></a>
-
-                    <div class="packages-grid">
-                        {bridalPackages.map((pkg) => (
-                            <BridalPackageCard {...pkg} />
-                        ))}
-                    </div>
-                </section>
-
-                <BridalTimingGuide />
-
-                <div class="services-list">
-                    <!-- Bridal Hair Section -->
-                    {hairServices.length > 0 && (
-                        <div class="service-section">
-                            <SectionHeader text="Individual Hair Services" level={2} className="left-align" />
-                            {hairServices.map((service) => (
-                                <PricingSection 
-                                    serviceName={service.serviceName} 
-                                    price={service.price} 
-                                    description={service.description}
-                                />
-                            ))}
-                        </div>
-                    )}
-
-                    <!-- Bridal Makeup Section -->
-                    {makeupServices.length > 0 && (
-                        <div class="service-section">
-                            <SectionHeader text="Individual Makeup Services" level={2} className="left-align" />
-                            {makeupServices.map((service) => (
-                                <PricingSection 
-                                    serviceName={service.serviceName} 
-                                    price={service.price} 
-                                    description={service.description}
-                                />
-                            ))}
-                        </div>
-                    )}
-
-                    <!-- Additional Services Section -->
-                    {additionalServices.length > 0 && (
-                        <div class="service-section">
-                            <SectionHeader text="Additional Services" level={2} className="left-align" />
-                            {additionalServices.map((service) => (
-                                <PricingSection 
-                                    serviceName={service.serviceName} 
-                                    price={service.price} 
-                                    description={service.description}
-                                />
-                            ))}
-                        </div>
-                    )}
-                </div>
-
-                <!-- Enhanced CTA section for bridal services -->
-                <div class="bridal-seo-content">
-                    <h2>Book Your Bridal Trial Today</h2>
-                    <p>Ready to feel radiant on your special day? Contact our wedding beauty team to schedule your trial and secure your wedding date. We serve Carmel, Westfield, Fishers, and surrounding Indianapolis areas.</p>
-                    
-                    <div class="cta-buttons">
-                        <a href="tel:+13178463073" class="cta-button">
-                            <span class="button-icon">📞</span>
-                            Book Your Trial
-                        </a>
-                        <a href="/contact/?service=bridal#contact-form" class="cta-button">
-                            <span class="button-icon">✉️</span>
-                            Request a Quote
-                        </a>
-                        <CalendlyButton 
-                            href={BUSINESS_INFO.bridalConsultationUrl}
-                            label="Schedule Consultation"
-                            icon="📅"
-                            variant="secondary"
-                            className="cta-button-calendly"
-                        />
-                    </div>
-                </div>
-
-                <!-- Bridal Services Information Section -->
-                <div class="service-section">
-                    <h3 class="service-name">Bridal Services Information</h3>
-                    <ul>
-                        <li>Trials are recommended for bridal services to ensure your perfect look</li>
-                        <li>On-site services available with travel fee ($1.00 per mile)</li>
-                        <li>Group bookings available for bridal parties</li>
-                        <li>Early booking recommended for wedding dates</li>
-                    </ul>
-                </div>
-
-                {faqs && faqs.length > 0 && (
-                    <FAQSection faqs={faqs} />
-                )}
-
-                <slot />
-            </div>
-        </div>
+  <article>
+    <h1>Bridal hair &amp; makeup in Carmel, Indiana</h1>
+    <p>{introText}</p>
+    <div class="actions">
+      <a class="quote" href="/contact/?service=bridal#contact-form">
+        Request a wedding quote
+      </a>
+      <a href="#wedding-day-timing">Plan your timeline ↓</a>
+      <a href="/services/bridal-gallery/">View bridal gallery →</a>
     </div>
+    <section id="bridal-packages">
+      <h2>Hair &amp; makeup packages</h2>
+      <p>
+        Each package includes both services. A 20% gratuity applies to every
+        bridal invoice. Travel is $1 per mile round trip.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Package</th>
+            <th scope="col">Base</th>
+            <th scope="col">With gratuity</th>
+          </tr>
+        </thead>
+        <tbody>
+          {packages.map((pkg) => (
+            <tr>
+              <th scope="row">
+                {pkg.name}
+                <small>{pkg.detail}</small>
+              </th>
+              <td>${pkg.price}</td>
+              <td>${Math.round(pkg.price * 1.2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        Totals exclude travel. For hair or makeup alone, see individual rates
+        below.
+      </p>
+    </section>
+    <section>
+      <h2>Individual services</h2>
+      <p>Per person, before gratuity and travel.</p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Wedding party</th>
+            <th scope="col">Hair</th>
+            <th scope="col">Makeup</th>
+          </tr>
+        </thead>
+        <tbody>
+          {hairServices.map((hair) => (
+            <tr>
+              <th scope="row">
+                {hair.serviceName
+                  .replace("Bridal Hair with Trial", "Bride with trial")
+                  .replace("Bridal Hair no Trial", "Bride without trial")
+                  .replace(" Hair", "")}
+              </th>
+              <td>{hair.price}</td>
+              <td>
+                {
+                  makeupServices.find(
+                    (m) =>
+                      m.serviceName ===
+                      hair.serviceName.replace("Hair", "Makeup"),
+                  )?.price
+                }
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+    <BridalTimingGuide />
+    <section>
+      <h2>Check your wedding date</h2>
+      <p>
+        Share your date, location, party size and the time everyone needs to be
+        ready.
+      </p>
+      <div class="actions">
+        <a class="quote" href="/contact/?service=bridal#contact-form">
+          Request a quote
+        </a>
+        <CalendlyButton
+          href={BUSINESS_INFO.bridalConsultationUrl}
+          label="Schedule Consultation"
+          variant="secondary"
+        />
+        <a href="tel:+13178463073">Call (317) 846-3073</a>
+      </div>
+    </section>
+    <BridalGallery />
+    {faqs?.length && <FAQSection faqs={faqs} />}
+    <slot />
+  </article>
 </Layout>
-
 <style>
-    .service-container {
-        grid-template-columns: minmax(0, 1fr);
-        justify-items: center;
-    }
-
-    .service-content {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .service-section {
-        margin-bottom: 40px;
-    }
-
-    .timing-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        min-height: 44px;
-        color: var(--deep);
-        text-decoration-color: var(--gold);
-        text-underline-offset: 0.2em;
-    }
-
-    .timing-link:focus-visible {
-        outline: 2px solid var(--deep);
-        outline-offset: 3px;
-    }
-
-    .service-intro + .timing-link {
-        margin-top: -1rem;
-        margin-bottom: 0.75rem;
-    }
-
-    .left-align {
-        justify-content: flex-start;
-        text-align: left;
-    }
-
-    /* SEO content styling */
-    .bridal-seo-content {
-        margin: 30px 0;
-        padding: 30px;
-        background-color: var(--cream);
-        border-left: 4px solid var(--rose);
-    }
-
-    .bridal-seo-content h2 {
-        font-family: 'Cormorant Garamond', 'Georgia', serif;
-        color: var(--deep);
-        font-size: 1.8rem;
-        font-weight: 300;
-        margin-bottom: 15px;
-    }
-
-    .bridal-seo-content p {
-        font-family: 'Jost', sans-serif;
-        color: var(--warm-gray);
-        font-size: 0.95rem;
-        font-weight: 300;
-        line-height: 1.6;
-        margin-bottom: 20px;
-    }
-
-    /* Bridal Packages Section */
-    .bridal-packages-section {
-        scroll-margin-top: 6rem;
-        margin: 40px 0;
-        padding: 30px;
-        background-color: var(--cream);
-        border-left: 4px solid var(--rose);
-    }
-
-    .pricing-note {
-        padding: 1rem 1.25rem;
-        background: rgb(255 255 255 / 55%);
-        border-block: 1px solid var(--blush);
-        color: var(--deep);
-    }
-
-    .pricing-note h3 {
-        font-family: 'Cormorant Garamond', 'Georgia', serif;
-        font-size: 1.35rem;
-        font-weight: 500;
-        margin: 0 0 0.25rem;
-    }
-
-    .pricing-note p {
-        font-family: 'Jost', sans-serif;
-        font-size: 0.95rem;
-        line-height: 1.6;
-        margin: 0;
-    }
-
-    .packages-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 25px;
-        margin-top: 25px;
-    }
-
-
-    /* CTA buttons within SEO content */
-    .bridal-seo-content .cta-buttons {
-        margin-top: 30px;
-        text-align: center;
-    }
-
-    .cta-buttons {
-        display: flex;
-        gap: 15px;
-        margin-bottom: 40px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .cta-button {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 0.75rem 1.5rem;
-        background: transparent;
-        color: var(--deep);
-        text-decoration: none;
-        font-family: 'Jost', sans-serif;
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        font-weight: 400;
-        border: 1px solid var(--deep);
-        transition: all 0.25s ease;
-        min-width: 160px;
-        justify-content: center;
-    }
-
-    .cta-button:hover {
-        background: var(--deep);
-        color: var(--cream);
-        transform: translateY(-2px);
-    }
-
-    .button-icon {
-        font-size: 1.1rem;
-    }
-
-    /* Override CalendlyButton styles to match CTA buttons */
-    .cta-button-calendly {
-        padding: 15px 25px;
-        min-width: 160px;
-    }
-
-    .service-section ul {
-        list-style: none;
-        padding-left: 0;
-        margin: 0;
-    }
-
-    .service-section li {
-        font-family: 'Jost', sans-serif;
-        color: var(--deep);
-        font-size: 0.9rem;
-        font-weight: 300;
-        margin-bottom: 10px;
-        line-height: 1.4;
-        position: relative;
-        padding-left: 25px;
-    }
-
-    .service-section li::before {
-        content: "💍";
-        position: absolute;
-        left: 0;
-        top: 0;
-        font-size: 1rem;
-    }
-
-    /* Ensure Bridal Services Information heading matches On-Site Services */
-    .service-section .service-name {
-        color: var(--rose);
-        font-family: 'Cormorant Garamond', 'Georgia', serif;
-        font-size: 1.15rem;
-        font-weight: 400;
-        margin-bottom: 15px;
-        max-width: 85%;
-    }
-
-    @media (max-width: 768px) {
-        .cta-buttons {
-            flex-direction: column;
-            align-items: center;
-        }
-        
-        .cta-button {
-            justify-content: center;
-            width: 100%;
-            max-width: 280px;
-        }
-        
-        
-        .bridal-seo-content {
-            padding: 20px;
-            margin: 20px 0;
-        }
-        
-        .bridal-seo-content h2 {
-            font-size: 1.5rem;
-        }
-        
-        .bridal-packages-section {
-            padding: 20px;
-            margin: 20px 0;
-        }
-
-        .packages-grid {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 20px;
-        }
-    }
+  article {
+    max-width: 900px;
+    padding: 2rem 5% 5rem;
+    margin: auto;
+    color: var(--deep);
+    line-height: 1.6;
+  }
+  h1,
+  h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0 0 1rem;
+  }
+  h1 {
+    font-size: clamp(2.7rem, 6vw, 4.6rem);
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  section {
+    margin: 3rem 0;
+    scroll-margin-top: 7rem;
+  }
+  .actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .quote {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 0.8rem 1rem;
+    text-decoration: none;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    margin: 1rem 0;
+  }
+  th,
+  td {
+    text-align: right;
+    padding: 0.95rem 0.4rem;
+    border-bottom: 1px solid #decfca;
+  }
+  th:first-child {
+    text-align: left;
+    width: 50%;
+  }
+  thead {
+    background: var(--cream);
+  }
+  small {
+    display: block;
+    font-weight: 400;
+  }
 </style>

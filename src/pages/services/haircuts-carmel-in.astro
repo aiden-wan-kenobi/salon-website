@@ -1,5 +1,5 @@
 ---
-import { haircutServices } from '../../data/hairServices';
+import { haircutGroups } from '../../data/menu';
 import ServicePage from '../../components/salon-services/ServicePage.astro';
 import { haircutFAQs } from '../../data/faqs';
 
@@ -12,7 +12,7 @@ const description = "Haircuts in Carmel, IN for women, men, and children at Glow
   description={description}
   pageTitle="Haircuts in Carmel, IN"
   introText="Book a cut for adults or children at Glow Salon & Spa in Carmel’s Village of West Clay. Choose a shampoo and style for a blowout without a cut, or an updo for a special event."
-  services={haircutServices}
+  groups={haircutGroups}
   faqs={haircutFAQs}
   galleryHeading="Haircuts, Color & Finished Styles"
   gallerySubtext="Recent hair work from the Glow Salon & Spa team"
@@ -30,10 +30,9 @@ const description = "Haircuts in Carmel, IN for women, men, and children at Glow
     <div>
       <h2>Common Haircut Appointments</h2>
       <ul>
-        <li><a href="#women-s-long-haircut-and-blow-dry">Women's long haircut and blow-dry</a></li>
-        <li><a href="#women-s-short-haircut-and-blow-dry">Women's short haircut and blow-dry</a></li>
+        <li><a href="#women-s-haircut-and-style">Women's haircut and style</a></li>
         <li><a href="#men-s-haircut">Men's haircut</a></li>
-        <li><a href="#shampoo-and-style-long-hair">Shampoo and style</a></li>
+        <li><a href="#shampoo-style-long">Shampoo and style</a></li>
       </ul>
     </div>
   </section>
