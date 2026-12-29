@@ -80,6 +80,8 @@ const serviceStructuredData = generateServiceSchema(pageTitle, description, grou
 </Layout>
 
 <style>
-.price-group { margin: 2rem 0; }
-.price-group h2 { color: var(--deep); font: 500 2rem Georgia, serif; }
+.price-group { margin: 2rem 0; padding: clamp(1rem, 3vw, 2rem); background: white; }
+.price-group:nth-of-type(even) { background: #f3e6dd; }
+.service-content > a { color: #794f40; text-underline-offset: .3em; }
+.price-group h2 { color: var(--deep); font-size: 2rem; font-weight: 500; margin: 0; }
 </style>

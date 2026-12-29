@@ -5,13 +5,22 @@ import { bookingUrl } from "../../config/constants";
 import { hairGroups, nailGroups, beautyGroups } from "../../data/menu";
 import PricingSection from "../service-pricing/PricingSection.astro";
 
+import "../../styles/menu.css";
+import hair from "../../assets/services/hair.webp";
+import nails from "../../assets/services/nails.webp";
+import makeup from "../../assets/services/IMG_3704rs.webp";
+
 const sections = [
-  { id: "hair", title: "Hair", groups: hairGroups },
-  { id: "nails", title: "Nails", groups: nailGroups },
-  { id: "beauty", title: "Makeup, skin & lashes", groups: beautyGroups },
+  { id: "hair", title: "Hair", image: hair, groups: hairGroups },
+  { id: "nails", title: "Nails", image: nails, groups: nailGroups },
+  {
+    id: "beauty",
+    title: "Makeup, skin & lashes",
+    image: makeup,
+    groups: beautyGroups,
+  },
 ];
 const packages = [
-  ["Classic Mani / Pedi Combo", "Classic manicure and pedicure", "$70"],
   ["The Glow Refresh", "Haircut, conditioning treatment and blowout", "$75"],
   ["The Polished Duo", "Gel manicure and classic pedicure", "$99"],
   ["The Signature Glow", "Signature facial and lip treatment", "$135"],
@@ -28,139 +37,152 @@ const packages = [
 ];
 ---
 
-<div class="menu">
+<div class="glow-menu">
   <header>
-    <p>Glow Salon &amp; Spa · Carmel, Indiana</p>
-    <h1>Service menu</h1>
-    <nav aria-label="Jump to menu section">
-      {sections.map((s) => (
-        <a href={"#" + s.id}>{s.title}</a>
-      ))}
-      <a href="#packages">Packages</a>
-      <a href="/services/bridal/">Bridal →</a>
-    </nav>
-    <a class="book" href={bookingUrl}>
-      Book an appointment
-    </a>
-    <p>Prices marked + are starting prices. Times are estimates.</p>
-  </header>
-  {sections.map((section) => (
-    <section id={section.id}>
-      <h2>{section.title}</h2>
-      <div class="columns">
-        {section.groups.map((group) => (
-          <article>
-            <h3>{group.title}</h3>
-            {group.services.map((service) => (
-              <PricingSection {...service} />
-            ))}
-            <a href={group.href}>Explore {group.title.toLowerCase()} →</a>
-          </article>
+    <div class="wrap">
+      <p class="eyebrow">Glow Salon &amp; Spa · Carmel, Indiana</p>
+      <h1>
+        Service <em>menu</em>
+      </h1>
+      <nav aria-label="Find your service">
+        {sections.map((s) => (
+          <a href={"#" + s.id}>{s.title}</a>
         ))}
+        <a href="#packages">Packages</a>
+        <a href="/services/bridal/">Bridal →</a>
+      </nav>
+      <a class="action" href={bookingUrl}>
+        Book an appointment
+      </a>
+    </div>
+  </header>
+  {sections.map((section, index) => (
+    <section id={section.id}>
+      <div class="wrap spread">
+        <div>
+          <Image src={section.image} alt="" width={640} />
+          <h2>{section.title}</h2>
+        </div>
+        <div>
+          {index === 0 && (
+            <p class="note">
+              Choose a category for prices and estimated times. A + after a price indicates a
+              starting price.
+            </p>
+          )}
+          {section.groups.map((group) => (
+            <details>
+              <summary>{group.title}</summary>
+              {group.services.map((service) => (
+                <PricingSection {...service} />
+              ))}
+              <a class="learn" href={group.href}>
+                Explore {group.title.toLowerCase()} →
+              </a>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   ))}
   <section id="packages">
-    <h2>Salon packages</h2>
-    {packages.map(([serviceName, description, price]) => (
-      <PricingSection {serviceName} {description} {price} />
-    ))}
-    <a
-      class="book"
-      href="https://glowsalonwestclay.glossgenius.com/shop/packages"
-    >
-      View packages on GlossGenius
-    </a>
+    <div class="wrap spread">
+      <div>
+        <p class="eyebrow">Together in one visit</p>
+        <h2>
+          Salon <em>packages</em>
+        </h2>
+      </div>
+      <div>
+        {packages.map(([serviceName, description, price]) => (
+          <PricingSection {serviceName} {description} {price} />
+        ))}
+        <a
+          class="action"
+          href="https://glowsalonwestclay.glossgenius.com/shop/packages"
+        >
+          View packages on GlossGenius
+        </a>
+      </div>
+    </div>
   </section>
   <a class="wedding" href="/services/bridal/">
-    <Image src={bridal} alt="Bridal updo with a tiara" width={320} />
+    <Image src={bridal} alt="Bridal updo with a tiara" width={520} />
     <div>
-      <h2>Bridal hair &amp; makeup</h2>Compare packages, trials and wedding-day
-      timing →
+      <h2>
+        Bridal hair <em>&amp; makeup</em>
+      </h2>
+      <p>See wedding packages and pricing →</p>
     </div>
   </a>
 </div>
 <style>
-  .menu {
-    max-width: 1080px;
-    margin: auto;
-    padding: 2rem 5% 5rem;
-    color: var(--deep);
-  }
   header {
     text-align: center;
-  }
-  header p:first-child {
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    font-size: 0.78rem;
-  }
-  h1,
-  h2,
-  h3 {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 500;
-    line-height: 1.12;
-    margin: 0.5rem 0;
-  }
-  h1 {
-    font-size: clamp(3rem, 7vw, 5rem);
-  }
-  h2 {
-    font-size: clamp(2.3rem, 5vw, 3.4rem);
-  }
-  h3 {
-    font-size: 1.8rem;
+    background: var(--petal);
   }
   nav {
     display: flex;
-    justify-content: center;
-    gap: 0.45rem 1.4rem;
     flex-wrap: wrap;
-    margin-top: 1rem;
+    justify-content: center;
+    gap: 0.75rem 1.6rem;
+    margin: 1.5rem 0 2rem;
   }
-  a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .spread {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 9%;
+  }
+  .spread img {
+    width: 100%;
+    height: clamp(140px, 15vw, 220px);
+    object-fit: cover;
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+  #nails {
+    background: white;
+  }
+  #packages {
+    background: var(--petal);
+  }
+  #packages .action {
+    margin-top: 1.5rem;
+  }
+  .note {
+    margin: 0;
+    color: #675147;
+    font-size: 0.95rem;
+  }
+  .learn {
     display: inline-block;
-    padding: 0.65rem 0;
-  }
-  .book,
-  .wedding {
-    background: var(--deep);
-    color: var(--cream);
-    padding: 1rem 1.6rem;
-    text-decoration: none;
-    margin: 1rem 0;
-  }
-  section {
-    scroll-margin-top: 7rem;
-    margin: 3rem 0;
-  }
-  .columns {
-    columns: 2 21rem;
-    column-gap: 3rem;
-  }
-  article {
-    break-inside: avoid;
-    padding: 1.5rem 0;
-  }
-  article a {
-    font-size: 0.9rem;
+    padding: 1rem 0;
   }
   .wedding {
     display: flex;
+    gap: 6%;
     align-items: center;
-    gap: 5%;
-    padding: 0 4% 0 0;
+    background: var(--deep);
+    padding-right: 5%;
+    text-decoration: none;
+    color: var(--cream);
   }
   .wedding img {
-    width: 30%;
-    height: 16rem;
+    width: 38%;
+    height: clamp(230px, 25vw, 380px);
     object-fit: cover;
+    object-position: 50% 35%;
   }
-  .wedding h2 {
-    color: inherit;
+  .wedding em {
+    color: var(--blush);
+  }
+  @media (max-width: 700px) {
+    .spread {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .wedding h2 {
+      font-size: 1.85rem;
+    }
   }
 </style>
