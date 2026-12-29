@@ -1,17 +1,12 @@
 ---
+import { nailGroups } from '../../data/menu';
 import ServicePage from '../../components/salon-services/ServicePage.astro';
 import { nailFAQs } from '../../data/faqs';
 
 const title = "Nail Salon in Carmel, IN | Manicures & Pedicures | Glow Salon & Spa";
-const description = "Compare manicure and pedicure prices in Carmel’s Village of West Clay. Classic manicures $30, gel $50, dip $60 and pedicures from $55. Book with Emily.";
+const description = "Compare manicure and pedicure prices in Carmel’s Village of West Clay. Classic manicures $32, gel $50, dip $60 and pedicures from $55. Book with Emily.";
 
-const nail_services = [
-    { serviceName: "Manicure", price: "$30", description: "Classic polish · 30 minutes" },
-    { serviceName: "Gel Manicure", price: "$50", description: "60 minutes" },
-    { serviceName: "Dip Manicure", price: "$60", description: "60 minutes" },
-    { serviceName: "Spa Pedicure", price: "$65", description: "60 minutes" },
-    { serviceName: "Classic Pedicure", price: "$55", description: "45 minutes" }
-]
+
 ---
 
 <ServicePage 
@@ -19,7 +14,7 @@ const nail_services = [
     description={description}
     pageTitle="Nail Salon in Carmel, IN"
     introText="Book a manicure or pedicure with Emily at Glow Salon & Spa in Carmel’s Village of West Clay. A classic manicure takes about 30 minutes. Allow an hour for gel or dip, plus time for removal if needed."
-    services={nail_services}
+    groups={nailGroups}
     faqs={nailFAQs}
 >
     <section slot="introDetails" class="service-detail-grid" aria-labelledby="nails-west-clay-heading">
@@ -35,11 +30,11 @@ const nail_services = [
         <div>
             <h2>Nail prices and appointment times</h2>
             <ul>
-                <li><a href="#manicure">Classic manicures</a></li>
+                <li><a href="#classic-manicure">Classic manicures</a></li>
                 <li><a href="#gel-manicure">Gel manicures</a></li>
                 <li><a href="#dip-manicure">Dip manicures</a></li>
                 <li><a href="#classic-pedicure">Classic pedicures</a></li>
-                <li><a href="#spa-pedicure">Spa pedicures</a></li>
+                <li><a href="#glow-spa-pedicure">Spa pedicures</a></li>
             </ul>
         </div>
     </section>

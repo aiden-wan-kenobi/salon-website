@@ -1,4 +1,5 @@
 ---
+import { beautyGroups } from '../../data/menu';
 import { Image } from 'astro:assets';
 import platinumRoseLip from '../../assets/makeup/platinum-waves-rose-lip.webp';
 import brunetteSoftGlam from '../../assets/makeup/brunette-waves-soft-glam-blue-dress.webp';
@@ -15,12 +16,7 @@ const makeupLooks = [
 const title = "Waxing & Makeup in Carmel, IN | Brow Waxing, Lip Waxing & Glam | Glow Salon & Spa";
 const description = "Brow waxing, lip waxing, makeup touch-ups, and glam makeup application at Glow Salon & Spa in Carmel, Indiana's Village of West Clay.";
 
-const waxing_makeup = [
-    { serviceName: "Brow Wax", price: "$15" },
-    { serviceName: "Lip Wax", price: "$15" },
-    { serviceName: "Makeup Touch Up Service", price: "$50" },
-    { serviceName: "Glam Makeup Application", price: "$100" },
-]
+
 ---
 
 <ServicePage 
@@ -28,7 +24,7 @@ const waxing_makeup = [
     description={description}
     pageTitle="Waxing & Makeup in Carmel, IN"
     introText="Professional waxing and makeup services in Carmel, Indiana. Glow Salon & Spa offers brow waxing, lip waxing, makeup touch-ups, and glam makeup application in the Village of West Clay. Serving Carmel, Westfield, Fishers, Noblesville, and northwest Indianapolis."
-    services={waxing_makeup}
+    groups={beautyGroups}
     faqs={makeupFAQs}
 >
     <section slot="introDetails" class="service-detail-grid" aria-labelledby="waxing-makeup-heading">
@@ -45,7 +41,7 @@ const waxing_makeup = [
             <ul>
                 <li><a href="/services/waxing-carmel-in/">Brow and lip waxing in Carmel</a></li>
                 <li><a href="#makeup-touch-up-service">Makeup touch-ups</a></li>
-                <li><a href="#glam-makeup-application">Glam makeup application</a></li>
+                <li><a href="#full-glam-makeup-application">Glam makeup application</a></li>
                 <li><a href="/services/bridal/">Bridal hair and makeup</a></li>
             </ul>
         </div>

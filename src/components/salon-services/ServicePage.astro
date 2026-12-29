@@ -20,17 +20,17 @@ export interface Props {
     description: string;
     pageTitle: string;
     introText: string;
-    services: Service[];
+    groups: { title: string; services: Service[] }[];
     faqs?: FAQItem[];
     galleryHeading?: string;
     gallerySubtext?: string;
     galleryUrl?: string;
 }
 
-const { title, description, pageTitle, introText, services, faqs, galleryHeading, gallerySubtext, galleryUrl } = Astro.props;
+const { title, description, pageTitle, introText, groups, faqs, galleryHeading, gallerySubtext, galleryUrl } = Astro.props;
 
 // Generate service-specific structured data
-const serviceStructuredData = generateServiceSchema(pageTitle, description, services);
+const serviceStructuredData = generateServiceSchema(pageTitle, description, groups.flatMap(group => group.services));
 ---
 
 <Layout title={title} description={description}>
@@ -48,6 +48,13 @@ const serviceStructuredData = generateServiceSchema(pageTitle, description, serv
                 <h1>{pageTitle}</h1>
                 <p class="service-intro">{introText}</p>
 
+                <a href="/services/">Browse the full menu &amp; packages</a>
+                {groups.map(group => (
+                    <section class="price-group">
+                        <h2>{group.title}</h2>
+                        {group.services.map(service => <PricingSection {...service} />)}
+                    </section>
+                ))}
                 <slot name="introDetails" />
 
                 {galleryUrl && galleryHeading && gallerySubtext && (
@@ -57,16 +64,6 @@ const serviceStructuredData = generateServiceSchema(pageTitle, description, serv
                         href={galleryUrl}
                     />
                 )}
-
-                <div class="services-list">
-                    {services.map((service) => (
-                        <PricingSection 
-                            serviceName={service.serviceName} 
-                            price={service.price} 
-                            description={service.description}
-                        />
-                    ))}
-                </div>
 
                 {faqs && faqs.length > 0 && (
                     <FAQSection faqs={faqs} />
@@ -81,3 +78,8 @@ const serviceStructuredData = generateServiceSchema(pageTitle, description, serv
         </div>
     </div>
 </Layout>
+
+<style>
+.price-group { margin: 2rem 0; }
+.price-group h2 { color: var(--deep); font: 500 2rem Georgia, serif; }
+</style>
