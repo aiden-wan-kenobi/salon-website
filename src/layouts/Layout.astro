@@ -22,6 +22,7 @@ export interface Props {
 	title: string;
 	description: string;
 	canonicalURL?: string;
+	noindex?: boolean;
 	ogImage?: string;
 	ogType?: string;
 	articlePublishedTime?: string;
@@ -35,6 +36,7 @@ const {
 	title,
 	description,
 	canonicalURL = Astro.url.href,
+	noindex = false,
 	ogImage = landingImage.src,
 	ogType = "website",
 	articlePublishedTime,
@@ -131,9 +133,7 @@ if (articlePublishedTime) {
 		<meta name="title" content={title}>
 		<meta name="description" content={description}>
 		<meta name="author" content="Glow Salon & Spa">
-		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-		<meta name="googlebot" content="index, follow">
-		<meta name="bingbot" content="index, follow">
+		<meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}>
 
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content={ogType}>

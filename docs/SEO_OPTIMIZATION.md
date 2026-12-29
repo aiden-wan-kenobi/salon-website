@@ -73,9 +73,7 @@ This document outlines the comprehensive SEO improvements implemented for the Gl
 - ✅ **Page Priorities**: Optimized priorities based on business importance
 
 #### Robots.txt Enhancement:
-- ✅ **Better Crawl Directives**: Added specific allow/disallow rules
-- ✅ **Crawl Delay**: Added respectful crawling delay
-- ✅ **Future-Proofing**: Added directives for potential admin areas
+- All crawlers may access the public site except for the reserved paths `/admin/`, `/private/`, and `/temp/`. The sitemap directive points to the generated sitemap index at `https://glowsalonwestclay.com/sitemap-index.xml`.
 
 #### Web App Manifest:
 - ✅ **PWA Support**: Created `site.webmanifest` for better mobile experience

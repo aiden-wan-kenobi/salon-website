@@ -1,7 +1,9 @@
+# Crawl the public site, keeping reserved directories out of crawl requests.
 User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /private/
 Disallow: /temp/
 
+# Astro's sitemap index lists all generated sitemaps.
 Sitemap: https://glowsalonwestclay.com/sitemap-index.xml

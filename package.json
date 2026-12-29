@@ -17,12 +17,21 @@
   "dependencies": {
     "@astrojs/partytown": "^2.1.8",
     "@vercel/analytics": "^2.0.1",
-    "astro": "^7.4.14"
+    "astro": "^7.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@astrojs/sitemap": "^3.7.4",
     "@types/node": "^22.20.4",
     "typescript": "^6.0.3"
+  },
+  "pnpm": {
+    "packageExtensions": {
+      "@astrojs/astro2tsx@0.1.0": {
+        "dependencies": {
+          "@emnapi/runtime": "1.11.3"
+        }
+      }
+    }
   }
 }
