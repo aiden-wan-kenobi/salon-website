@@ -1,0 +1,172 @@
+<dialog class="lightbox" data-lightbox aria-label="Expanded gallery image">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close image viewer">&times;</button>
+  <button class="lightbox-nav lightbox-prev" type="button" data-lightbox-prev aria-label="Previous image">&larr;</button>
+  <figure>
+    <img data-lightbox-image alt="" />
+    <figcaption>
+      <strong data-lightbox-title></strong>
+      <span data-lightbox-detail></span>
+    </figcaption>
+  </figure>
+  <button class="lightbox-nav lightbox-next" type="button" data-lightbox-next aria-label="Next image">&rarr;</button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const items = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]'));
+  const lightboxImage = dialog?.querySelector<HTMLImageElement>('[data-lightbox-image]');
+  const lightboxTitle = dialog?.querySelector<HTMLElement>('[data-lightbox-title]');
+  const lightboxDetail = dialog?.querySelector<HTMLElement>('[data-lightbox-detail]');
+  let activeIndex = 0;
+
+  const showImage = (index: number) => {
+    if (!dialog || !lightboxImage || !lightboxTitle || !lightboxDetail || items.length === 0) return;
+    activeIndex = (index + items.length) % items.length;
+    const item = items[activeIndex];
+    const image = item.querySelector<HTMLImageElement>('img');
+    const title = item.querySelector<HTMLElement>('.look-caption strong');
+    const detail = item.querySelector<HTMLElement>('.look-caption span');
+    if (!image || !title) return;
+
+    lightboxImage.src = item.dataset.fullSrc ?? (image.currentSrc || image.src);
+    lightboxImage.alt = image.alt;
+    lightboxTitle.textContent = title.textContent;
+    lightboxDetail.textContent = detail?.textContent ?? '';
+  };
+
+  items.forEach((item, index) => {
+    item.addEventListener('click', () => {
+      showImage(index);
+      dialog?.showModal();
+      document.body.classList.add('lightbox-open');
+    });
+  });
+
+  dialog?.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => showImage(activeIndex - 1));
+  dialog?.querySelector('[data-lightbox-next]')?.addEventListener('click', () => showImage(activeIndex + 1));
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener('close', () => document.body.classList.remove('lightbox-open'));
+  dialog?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') showImage(activeIndex - 1);
+    if (event.key === 'ArrowRight') showImage(activeIndex + 1);
+  });
+</script>
+
+<style>
+  .lightbox {
+    width: min(1120px, calc(100vw - 2rem));
+    height: min(840px, calc(100vh - 2rem));
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #2b211d;
+    color: #fff;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(22, 16, 13, 0.88);
+    backdrop-filter: blur(8px);
+  }
+
+  .lightbox[open] {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) 60px;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .lightbox figure {
+    height: calc(100% - 3rem);
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+    padding: 0.8rem 0.8rem 1rem;
+    background: #fffdfa;
+    color: var(--deep);
+    box-sizing: border-box;
+    transform: rotate(-0.35deg);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+  }
+
+  .lightbox img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: block;
+    object-fit: contain;
+    background: #eadfd7;
+  }
+
+  .lightbox figcaption { text-align: center; }
+  .lightbox figcaption strong,
+  .lightbox figcaption span { display: block; }
+
+  .lightbox figcaption strong {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.45rem;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .lightbox figcaption span {
+    margin-top: 0.25rem;
+    color: var(--warm-gray);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .lightbox-close,
+  .lightbox-nav {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    z-index: 2;
+    top: 0.65rem;
+    right: 0.8rem;
+    padding: 0.5rem;
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .lightbox-nav { align-self: stretch; font-size: 1.4rem; }
+
+  .lightbox button:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: -4px;
+  }
+
+  :global(body.lightbox-open) { overflow: hidden; }
+
+  @media (max-width: 800px) {
+    .lightbox[open] { grid-template-columns: 42px minmax(0, 1fr) 42px; }
+    .lightbox figure {
+      width: fit-content;
+      max-width: 100%;
+      height: auto;
+      max-height: calc(100% - 4rem);
+      grid-template-rows: auto auto;
+      justify-self: center;
+      margin: 2rem 0;
+      padding: 0.55rem 0.55rem 0.8rem;
+    }
+
+    .lightbox img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: calc(100vh - 10rem);
+    }
+  }
+</style>

@@ -3,6 +3,7 @@
  * Reusable Breadcrumbs component for SEO
  * Single Responsibility: Generate breadcrumb structured data
  */
+import StructuredData from './StructuredData.astro';
 import { generateBreadcrumbSchema } from "../../utils/structuredData";
 import type { BreadcrumbItem } from "../../utils/structuredData";
 import { getCanonicalUrl } from "../../utils/seo";
@@ -20,8 +21,4 @@ const breadcrumbData = generateBreadcrumbSchema(
 );
 ---
 
-<script
-  is:inline
-  type="application/ld+json"
-  set:html={JSON.stringify(breadcrumbData)}
-></script>
+<StructuredData data={breadcrumbData} />
