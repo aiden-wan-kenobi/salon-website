@@ -309,30 +309,18 @@ export function generateServiceListSchema() {
     "@type": "ItemList",
     name: "Services at Glow Salon & Spa",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Hair Services",
-        url: getCanonicalUrl("/services/hair"),
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Nail Services",
-        url: getCanonicalUrl("/services/nails"),
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "Waxing & Makeup Services",
-        url: getCanonicalUrl("/services/makeup"),
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
-        name: "Bridal Hair & Makeup",
-        url: getCanonicalUrl("/services/bridal"),
-      },
-    ],
+      ["Hair Services", "hair"],
+      ["Cuts & Styling", "haircuts-carmel-in"],
+      ["Hair Color", "hair-color-carmel-in"],
+      ["Nail Services", "nails"],
+      ["Makeup, Skin & Lashes", "makeup"],
+      ["Waxing", "waxing-carmel-in"],
+      ["Bridal Hair & Makeup", "bridal"],
+    ].map(([name, slug], index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      url: getCanonicalUrl(`/services/${slug}`),
+    })),
   };
 }

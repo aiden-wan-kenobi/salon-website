@@ -7,7 +7,7 @@ function item(serviceName: string, price: string, minutes: number): Service {
 
 const cuts = {
   title: "Cuts & styling",
-  href: "/services/hair/",
+  href: "/services/haircuts-carmel-in/",
   services: [
     item("Women's Haircut & Style", "$60", 60),
     item("Men's Haircut", "$35", 30),
