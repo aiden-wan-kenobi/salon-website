@@ -15,6 +15,6 @@ const structuredDataArray = Array.isArray(data) ? data : [data];
   <script
     is:inline
     type="application/ld+json"
-    set:html={JSON.stringify(schema)}
+    set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
   />
 ))}
